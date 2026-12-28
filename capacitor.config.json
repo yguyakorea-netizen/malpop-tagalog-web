@@ -1,0 +1,19 @@
+{
+  "appId": "com.onvia.malpolytagalog",
+  "appName": "MalPop Tagalog",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#FBF5EA"
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#FBF5EA"
+    }
+  }
+}
