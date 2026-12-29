@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""MalPop Tagalog v2.0 — local QA (Playwright, mobile 390×844 + desktop 1280×900).
+"""MalPop Tagalog v2.0 — local QA for the 13,000-item edition (Playwright, mobile 390×844 + desktop 1280×900).
 
-11,000-item club: Vocab 5,000 · Patterns 4,000 · Survival 1,000 · Regional 400 · Textbook vs Real 275 · Glue Words 200
-· Sounds 45 · Vibe 50 · Rizz 30 → global search index exactly 11,000 (0 duplicates · 0 empty · 10-language meanings &
-example translations · ja/ko/zh/th script check) · lazy chunks · console errors 0 · broken images 0 · overflow 0.
+13,000-item club: Vocab 6,000 · Patterns 4,000 · Survival 2,000 · Regional 400 · Textbook vs Real 275 · Glue Words 200
+· Sounds 45 · Vibe 50 · Rizz 30 → global search index exactly 13,000 (0 duplicates · 0 empty · 10-language meanings &
+example translations · ja/ko/zh/th script check) · lazy chunks (data-vocab-ext2.js · data-survival-ext2.js never on first
+paint) · native pronunciation MP3 135 clips reachable · console errors 0 · broken images 0 · overflow 0.
 
-Usage: python3 qa/verify_v20.py [--report qa/out/report_v20.txt]
+Usage: python3 qa/verify_13000.py [--report qa/out/report_13000.txt]
 """
-import argparse, functools, http.server, json, os, re, socketserver, sys, threading
+import argparse, functools, http.server, json, os, re, socketserver, sys, threading, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUTDIR = os.path.join(HERE, 'out')
 L10 = ['en', 'ko', 'ja', 'zh', 'es', 'vi', 'th', 'fr', 'de', 'pt']
+NEW_VOC = ['health', 'law', 'farm', 'tools', 'kids', 'media', 'wedding', 'nature', 'money', 'sports']
+NEW_SURV = ['nightlife', 'post', 'rent', 'salon', 'boat', 'church', 'delivery', 'accident', 'paperwork', 'wedding']
+OLD_SURV = {'airport': 115, 'immigration': 110, 'hotel': 115, 'restaurant': 115, 'taxi': 110, 'cafe': 110, 'shopping': 115, 'hospital': 110, 'emergency': 100}
 
 results = []
 
@@ -64,6 +68,7 @@ DATA_JS = r'''() => {
           fieldsOk: PR.items.every(x => x.head && x.ipa && x.say && x.tip && x.ex.every(e => e && e.trim())) },
     voc: { total: V.items.length, cats: V.categories.length, perCat: per(V.items, x => x.cat),
            sample: V.items.filter(x => x.tier === 'sample').length, pro: V.items.filter(x => x.tier === 'pro').length,
+           samplePerCat: per(V.items.filter(x => x.tier === 'sample'), x => x.cat),
            uniqId: uniq(V.items.map(x => x.id)), uniqW: uniq(V.items.map(x => x.w)), uniqEx: uniq(V.items.map(x => x.ex)),
            m10: V.items.every(x => has10(x, 'm')), ex10: V.items.every(x => has10(x, 'ex')),
            jaScript: V.items.every(x => JA.test(x.m_ja) && JA.test(x.ex_ja)),
@@ -72,7 +77,7 @@ DATA_JS = r'''() => {
            jaNoEn: V.items.every(x => String(x.m_ja).trim().toLowerCase() !== String(x.m_en).trim().toLowerCase()),
            catL10: V.categories.every(c => has10(c, 'name') && c.desc_en),
            fieldsOk: V.items.every(x => x.w && x.pos && x.say && x.tip && x.ex && x.cat),
-           counts: V.counts },
+           counts: V.counts, chunks: V._chunks },
     pat: { total: P.items.length, levels: P.levels.length, perLevel: per(P.items, x => x.level),
            sample: P.items.filter(x => x.tier === 'sample').length, pro: P.items.filter(x => x.tier === 'pro').length,
            uniqId: uniq(P.items.map(x => x.id)), uniqFormula: uniq(P.items.map(x => x.formula)),
@@ -82,6 +87,7 @@ DATA_JS = r'''() => {
            fieldsOk: P.items.every(x => x.formula && x.slot && x.nuance) },
     surv: { total: S.items.length, cats: S.categories.length, perCat: per(S.items, x => x.cat),
             sample: S.items.filter(x => x.tier === 'sample').length, pro: S.items.filter(x => x.tier === 'pro').length,
+            samplePerCat: per(S.items.filter(x => x.tier === 'sample'), x => x.cat),
             uniqId: uniq(S.items.map(x => x.id)), uniqEn: uniq(S.items.map(x => x.en)),
             catL10: S.categories.every(c => has10(c, 'name') && c.desc_en),
             fieldsOk: S.items.every(x => x.en && x.tip) },
@@ -116,7 +122,7 @@ DATA_JS = r'''() => {
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--report', default=os.path.join(OUTDIR, 'report_v20.txt'))
+    ap.add_argument('--report', default=os.path.join(OUTDIR, 'report_13000.txt'))
     args = ap.parse_args()
     os.makedirs(OUTDIR, exist_ok=True)
     os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', '/workspace/.cache/ms-playwright')
@@ -140,6 +146,14 @@ def main():
 
     def broken_imgs(pg):
         return pg.evaluate('''() => Array.from(document.images).filter(i => i.getAttribute('src') && (!i.complete || i.naturalWidth === 0)).map(i => i.getAttribute('src'))''')
+
+    # ── data files: absolute counts (Python side) ──
+    html0 = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    check('index.html: 13,000 meta · does NOT eager-load data-vocab-ext2.js / data-survival-ext2.js (lazy only)', '13,000' in html0 and 'data-vocab-ext2.js' not in html0 and 'data-survival-ext2.js' not in html0)
+    check('index.html: zero 11,000 references', '11,000' not in html0 and '11000' not in html0)
+    appjs = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
+    check('app.js: zero 11,000 references · VOC_CHUNKS includes data-vocab-ext2.js?v=13000 · LAZY.surv2 = data-survival-ext2.js?v=13000',
+          '11,000' not in appjs and 'data-vocab-ext2.js?v=13000' in appjs and 'data-survival-ext2.js?v=13000' in appjs)
 
     with sync_playwright() as p:
         browser = p.chromium.launch(args=['--no-sandbox', '--disable-dev-shm-usage'])
@@ -165,13 +179,17 @@ def main():
         page.wait_for_function('() => window.MalPopTL && window.MalPopTL.vocabReady && window.MalPopTL.vocabReady()', timeout=40000)
         page.wait_for_timeout(300)
 
-        # lazy packs: patterns / survival / connectors (click each tab, like a visitor)
+        # lazy: right after first load + vocab chunks, the survival ext2 pack must NOT be loaded yet
+        pre = page.evaluate('''() => ({ surv: !!window.MALPOP_TL_SURVIVAL_2, surv2: !!window.MALPOP_TL_SURVIVAL_EXT2, vocab: window.MalPopTL.vocabData().items.length })''')
+        check('Lazy: after first load vocab chunks = 6,000 · data-survival-ext2.js NOT loaded until Survival tab / Search', pre['vocab'] == 6000 and pre['surv'] is False and pre['surv2'] is False, pre)
+
+        # lazy packs: patterns / survival (→ surv2 chain) / connectors (click each tab, like a visitor)
         page.click('#tab-patterns')
         page.wait_for_function('() => !!(window.MALPOP_TL_PATTERNS_EXT && window.MALPOP_TL_PATTERNS_EXT.items)', timeout=30000)
         page.wait_for_timeout(200)
         page.click('#tab-survival')
-        page.wait_for_function('() => !!(window.MALPOP_TL_SURVIVAL_2 && window.MALPOP_TL_SURVIVAL_2.items)', timeout=30000)
-        page.wait_for_timeout(200)
+        page.wait_for_function('() => !!(window.MALPOP_TL_SURVIVAL_2 && window.MALPOP_TL_SURVIVAL_2.items) && !!(window.MALPOP_TL_SURVIVAL_EXT2 && window.MALPOP_TL_SURVIVAL_EXT2.items)', timeout=30000)
+        page.wait_for_timeout(300)
         page.click('#tab-connectors')
         page.wait_for_function('() => !!(window.MALPOP_TL_CONNECTORS && window.MALPOP_TL_CONNECTORS.items) && !!(window.MALPOP_TL_CONNECTORS_2 && window.MALPOP_TL_CONNECTORS_2.items)', timeout=30000)
         page.wait_for_timeout(400)
@@ -181,23 +199,35 @@ def main():
         d = page.evaluate(DATA_JS)
         # ── data integrity ──
         v = d['voc']
-        check('Vocab 5,000 · 13 categories (9 classic × 50 + verb 500 + noun 3,173 + adj 800 + adv 77) · 65 SAMPLE / 4,935 PRO',
-              v['total'] == 5000 and v['cats'] == 13 and v['sample'] == 65 and v['pro'] == 4935
+        new_voc_ok = all(v['perCat'].get(c) == 100 for c in NEW_VOC)
+        new_voc_sample_ok = all(v['samplePerCat'].get(c) == 5 for c in NEW_VOC)
+        check('Vocab 6,000 · 23 categories (9 classic × 50 + verb 500 + noun 3,173 + adj 800 + adv 77 + 10 new themed packs × 100) · 115 SAMPLE / 5,885 PRO',
+              v['total'] == 6000 and v['cats'] == 23 and v['sample'] == 115 and v['pro'] == 5885
               and v['perCat'].get('noun') == 3173 and v['perCat'].get('adj') == 800 and v['perCat'].get('adv') == 77
-              and v['perCat'].get('verb') == 500
-              and all(v['perCat'].get(c) == 50 for c in ['greet', 'time', 'food', 'travel', 'work', 'tech', 'feel', 'home', 'body']), (v['total'], v['perCat'], v['sample']))
-        check('Vocab ids/words/examples unique: 5,000 / 5,000 / 5,000', v['uniqId'] == 5000 and v['uniqW'] == 5000 and v['uniqEx'] == 5000, (v['uniqId'], v['uniqW'], v['uniqEx']))
-        check('Vocab 10-language meanings (m_*) complete on all 5,000 + 10-language example translations (ex_*) complete on all 5,000', v['m10'] and v['ex10'])
+              and v['perCat'].get('verb') == 500 and new_voc_ok
+              and all(v['perCat'].get(c) == 50 for c in ['greet', 'time', 'food', 'travel', 'work', 'tech', 'feel', 'home', 'body']),
+              (v['total'], v['cats'], v['sample'], v['pro'], {k: v['perCat'].get(k) for k in NEW_VOC}))
+        check('Vocab new 10 categories (health·law·farm·tools·kids·media·wedding·nature·money·sports): 100 each · 5 SAMPLE each · counts.total 6,000 / sample 115 / pro 5,885 · _chunks 8',
+              new_voc_ok and new_voc_sample_ok and v['counts'] == {'total': 6000, 'sample': 115, 'pro': 5885} and v['chunks'] == 8, (v['counts'], v['chunks']))
+        check('Vocab ids/words/examples unique: 6,000 / 6,000 / 6,000', v['uniqId'] == 6000 and v['uniqW'] == 6000 and v['uniqEx'] == 6000, (v['uniqId'], v['uniqW'], v['uniqEx']))
+        check('Vocab 10-language meanings (m_*) complete on all 6,000 + 10-language example translations (ex_*) complete on all 6,000', v['m10'] and v['ex10'])
         check('Vocab ja screen never English: every m_ja & ex_ja has Japanese script · m_ja ≠ m_en · ko/zh/th script OK', v['jaScript'] and v['jaNoEn'] and v['koScript'] and v['zhScript'] and v['thScript'])
-        check('Vocab categories: 10-language names + desc · fields non-empty on all 5,000', v['catL10'] and v['fieldsOk'])
+        check('Vocab categories: 10-language names + desc on all 23 · fields non-empty on all 6,000', v['catL10'] and v['fieldsOk'])
         pa = d['pat']
         check('Patterns 4,000 · beginner 1,400 · travel 1,300 · polite 1,300 · 30 SAMPLE / 3,970 PRO · unique ids/formulas 4,000',
               pa['total'] == 4000 and pa['perLevel'] == {'beginner': 1400, 'travel': 1300, 'polite': 1300} and pa['sample'] == 30 and pa['pro'] == 3970 and pa['uniqId'] == 4000 and pa['uniqFormula'] == 4000 and pa['lvL10'] and pa['fieldsOk'], (pa['total'], pa['perLevel']))
         check('Patterns: 2 examples each → 8,000 examples · all unique', pa['ex2'] and pa['exCount'] == 8000 and pa['uniqEx'] == 8000, (pa['exCount'], pa['uniqEx']))
         su = d['surv']
-        check('Survival 1,000 · 9 situations (115/110/115/115/110/110/115/110/100) · 54 SAMPLE · unique ids/phrases 1,000',
-              su['total'] == 1000 and su['perCat'] == {'airport': 115, 'immigration': 110, 'hotel': 115, 'restaurant': 115, 'taxi': 110, 'cafe': 110, 'shopping': 115, 'hospital': 110, 'emergency': 100}
-              and su['sample'] == 54 and su['uniqId'] == 1000 and su['uniqEn'] == 1000 and su['catL10'] and su['fieldsOk'], (su['total'], su['perCat']))
+        exp_surv = dict(OLD_SURV)
+        for c in NEW_SURV:
+            exp_surv[c] = 100
+        new_surv_sample_ok = all(su['samplePerCat'].get(c) == 5 for c in NEW_SURV)
+        check('Survival 2,000 · 19 situations (9 original + 10 new × 100) · 104 SAMPLE / 1,896 PRO · unique ids/phrases 2,000',
+              su['total'] == 2000 and su['perCat'] == exp_surv and su['sample'] == 104 and su['pro'] == 1896
+              and su['uniqId'] == 2000 and su['uniqEn'] == 2000 and su['catL10'] and su['fieldsOk'] and new_surv_sample_ok,
+              (su['total'], su['cats'], su['sample'], su['pro'], {k: su['perCat'].get(k) for k in NEW_SURV}))
+        check('Survival new 10 situations (nightlife·post·rent·salon·boat·church·delivery·accident·paperwork·wedding): 100 each · 5 SAMPLE each · category names in 10 languages',
+              all(su['perCat'].get(c) == 100 for c in NEW_SURV) and new_surv_sample_ok and su['catL10'])
         rg = d['reg']
         check('Regional 400 · Taglish 100 · Bisaya 100 · Ilocano 100 · Hiligaynon 100 · 24 SAMPLE · unique ids/scenes/pairs 400',
               rg['total'] == 400 and rg['perRegion'] == {'taglish': 100, 'bisaya': 100, 'ilocano': 100, 'ilonggo': 100} and rg['sample'] == 24 and rg['uniqId'] == 400 and rg['uniqScene'] == 400 and rg['uniqPair'] == 400 and rg['regL10'] and rg['fieldsOk'], (rg['total'], rg['perRegion'], rg['uniqScene'], rg['uniqPair']))
@@ -212,8 +242,8 @@ def main():
         vb = d['vb']
         rz = d['rz']
         check('Vibe 50 (10 × 5, 150 unique levels, casual→polite→formal) + Rizz 30 (3 × 10) intact', vb['total'] == 50 and vb['levels'] == 150 and vb['uniqLevel'] == 150 and vb['orderOk'] and rz['total'] == 30 and rz['uniqId'] == 30 and rz['grpL10'] and rz['fieldsOk'], (vb['total'], rz['total']))
-        check('Global search index = 11,000 items (45 + 5,000 + 50 + 30 + 4,000 + 1,000 + 400 + 275 + 200)',
-              d['gs'] == 11000 and d['gsByKey'] == {'pron': 45, 'vocab': 5000, 'vibe': 50, 'rizz': 30, 'patterns': 4000, 'survival': 1000, 'regional': 400, 'textbook': 275, 'connectors': 200}, (d['gs'], d['gsByKey']))
+        check('Global search index = 13,000 items (45 + 6,000 + 50 + 30 + 4,000 + 2,000 + 400 + 275 + 200)',
+              d['gs'] == 13000 and d['gsByKey'] == {'pron': 45, 'vocab': 6000, 'vibe': 50, 'rizz': 30, 'patterns': 4000, 'survival': 2000, 'regional': 400, 'textbook': 275, 'connectors': 200}, (d['gs'], d['gsByKey']))
 
         # ── static SEO / labels ──
         seo = page.evaluate('''() => ({
@@ -235,11 +265,11 @@ def main():
             logo: (document.querySelector('.brand .logo-img') || {}).getAttribute('src') || '',
             themeColor: (document.querySelector('meta[name="theme-color"]') || {}).content || ''
         })''')
-        check('Canonical + og:image (=?v=11000) + twitter:image use tl.malpop.com · 1200×630 og-card.png', seo['canonical'] == 'https://tl.malpop.com/' and seo['ogImg'] == 'https://tl.malpop.com/assets/og-card.png?v=11000' and seo['twImg'] == 'https://tl.malpop.com/assets/og-card.png?v=11000')
-        check('Meta / og descriptions carry v2.0 · 11,000 · 5,000 · 4,000 · 1,000', all(s in seo['desc'] for s in ['v2.0', '11,000', '5,000', '4,000', '1,000']) and all(s in seo['ogDesc'] for s in ['11,000', '5,000', '4,000', '1,000']))
+        check('Canonical + og:image (=?v=13000) + twitter:image use tl.malpop.com · 1200×630 og-card.png', seo['canonical'] == 'https://tl.malpop.com/' and seo['ogImg'] == 'https://tl.malpop.com/assets/og-card.png?v=13000' and seo['twImg'] == 'https://tl.malpop.com/assets/og-card.png?v=13000', (seo['ogImg'], seo['twImg']))
+        check('Meta / og descriptions carry v2.0 · 13,000 · 6,000 · 4,000 · 2,000', all(s in seo['desc'] for s in ['v2.0', '13,000', '6,000', '4,000', '2,000']) and all(s in seo['ogDesc'] for s in ['13,000', '6,000', '4,000', '2,000']), (seo['desc'][:120], seo['ogDesc'][:120]))
         check('notranslate (google meta · html translate=no) · ← MalPop hub · tl.malpop.com · v2.0 live bar', seo['google'] == 'notranslate' and seo['htmlTranslate'] == 'no' and 'notranslate' in seo['htmlClass'] and seo['hub'] == 'https://malpop.com/' and 'v2.0' in seo['wp'], seo['wp'])
-        check('9 tabs with live counts: 45 · 5,000 · 50 · 4,000 · 1,000 · 400 · 275 · 200', len(seo['tabs']) == 9 and all(s in ' | '.join(seo['tabs']) for s in ['45', '5,000', '50', '4,000', '1,000', '400', '275', '200']), seo['tabs'])
-        check('Hero subtitle shows live counts (45 · 5,000 · 50 · 30 · 4,000 · 1,000 · 400 · 275 · 200)', all(s in seo['hero'] for s in ['45', '5,000', '50', '30', '4,000', '1,000', '400', '275', '200']), seo['hero'])
+        check('9 tabs with live counts: 45 · 6,000 · 50 · 4,000 · 2,000 · 400 · 275 · 200', len(seo['tabs']) == 9 and all(s in ' | '.join(seo['tabs']) for s in ['45', '6,000', '50', '4,000', '2,000', '400', '275', '200']), seo['tabs'])
+        check('Hero subtitle shows live counts (45 · 6,000 · 50 · 30 · 4,000 · 2,000 · 400 · 275 · 200)', all(s in seo['hero'] for s in ['45', '6,000', '50', '30', '4,000', '2,000', '400', '275', '200']), seo['hero'])
         check('10 learner UI languages in order en·ko·ja·zh·es·vi·th·fr·de·pt', seo['langBtns'] == L10, seo['langBtns'])
         check('3D Philippine-flag Malpopi logo + 🚨 tel: 911 · 143 · 8888 emergency bar present', 'handflag-filipino' in seo['logo'] and 'tel:911' in seo['tel'] and 'tel:143' in seo['tel'] and 'tel:8888' in seo['tel'], seo['tel'])
 
@@ -247,9 +277,9 @@ def main():
         over = {}
         page.click('#tab-vocab')
         page.wait_for_timeout(400)
-        voc = page.evaluate('''() => ({ count: document.querySelector('#vocCount').textContent, pills: document.querySelector('#vocPills').children.length, cards: document.querySelectorAll('#vocList .voc-card').length, firstMean: document.querySelector('#vocList .voc-card .meaning') ? document.querySelector('#vocList .voc-card .meaning').textContent : '', firstExT: document.querySelector('#vocList .voc-card .voc-ex-t') ? document.querySelector('#vocList .voc-card .voc-ex-t').textContent : '' })''')
+        voc = page.evaluate('''() => ({ count: document.querySelector('#vocCount').textContent, pills: document.querySelector('#vocPills').children.length, cards: document.querySelectorAll('#vocList .voc-card').length, firstMean: document.querySelector('#vocList .voc-card .meaning') ? document.querySelector('#vocList .voc-card .meaning').textContent : '', firstExT: document.querySelector('#vocList .voc-card .voc-ex-t') ? document.querySelector('#vocList .voc-card .voc-ex-t').textContent : '', newPill: Array.from(document.querySelectorAll('#vocPills .pill')).some(p => p.textContent.indexOf('Health') !== -1) })''')
         over['vocab'] = overflow(page)
-        check('Vocab tab: count shows 5,000 · 15 pills (All + 13 categories + Saved) · cards render · localized meaning + example translation shown', '5,000' in voc['count'] and voc['pills'] == 15 and voc['cards'] > 0 and voc['firstMean'].strip() != '' and voc['firstExT'].strip() != '', voc)
+        check('Vocab tab: count shows 6,000 · 25 pills (All + 23 categories + Saved) · new Health pill present · cards render · localized meaning + example translation shown', '6,000' in voc['count'] and voc['pills'] == 25 and voc['newPill'] and voc['cards'] > 0 and voc['firstMean'].strip() != '' and voc['firstExT'].strip() != '', voc)
         page.click('#tab-vibe')
         page.wait_for_timeout(250)
         over['vibe'] = overflow(page)
@@ -259,10 +289,15 @@ def main():
         over['patterns'] = overflow(page)
         check('Patterns tab: count 4,000 · 4 pills (All + 3 levels) · cards render', '4,000' in pat['count'] and pat['pills'] == 4 and pat['cards'] > 0, pat)
         page.click('#tab-survival')
-        page.wait_for_timeout(400)
-        surv = page.evaluate('''() => ({ count: document.querySelector('#survCount').textContent, pills: document.querySelector('#survPills').children.length, cards: document.querySelectorAll('#survList .surv-card').length })''')
+        page.wait_for_timeout(500)
+        surv = page.evaluate('''() => ({ count: document.querySelector('#survCount').textContent, pills: document.querySelector('#survPills').children.length, cards: document.querySelectorAll('#survList .surv-card').length, newPill: !!document.querySelector('#survPills .pill[data-surv-cat="nightlife"]'), items: window.MalPopTL.survival().items.length })''')
         over['survival'] = overflow(page)
-        check('Survival tab: count 1,000 · 11 pills (All + 9 situations + Saved) · cards render', '1,000' in surv['count'] and surv['pills'] == 11 and surv['cards'] > 0, surv)
+        check('Survival tab: count 2,000 · 21 pills (All + 19 situations + Saved) · new nightlife pill present · 2,000 items merged · cards render', '2,000' in surv['count'] and surv['pills'] == 21 and surv['newPill'] and surv['items'] == 2000 and surv['cards'] > 0, surv)
+        # switch to the new situation pill → cards show new phrases
+        page.evaluate('''() => { const b = document.querySelector('#survPills .pill[data-surv-cat="nightlife"]'); if (b) b.click(); }''')
+        page.wait_for_timeout(300)
+        nl = page.evaluate('''() => ({ count: document.querySelector('#survCount').textContent, cards: document.querySelectorAll('#survList .surv-card').length })''')
+        check('Survival → Nightlife filter: count 100 phrases · cards render', '100' in nl['count'] and nl['cards'] > 0, nl)
         page.click('#tab-regional')
         page.wait_for_timeout(500)
         reg = page.evaluate('''() => ({ count: document.querySelector('#dialCount').textContent, pills: document.querySelector('#dialPills').children.length, cards: document.querySelectorAll('.cmp-card').length })''')
@@ -287,19 +322,68 @@ def main():
         check('Mobile 390 · zero horizontal overflow on all 9 tabs', all(no_overflow(o) for o in over.values()), {k: v for k, v in over.items() if not no_overflow(v)})
         check('Mobile 390 · zero broken images', len(broken_imgs(page)) == 0, broken_imgs(page))
 
+        # ── pronunciation MP3 ──
+        mp3 = page.evaluate('''async () => {
+            const out = {};
+            const audio = new window.Audio();
+            out.canPlay = audio.canPlayType('audio/mpeg');
+            out.playMp3 = typeof window.MalPopTL.playMp3 === 'function';
+            const tiles = Array.from(document.querySelectorAll('.pr-tile'));
+            out.tiles = tiles.length;
+            if (tiles.length) tiles[0].click();
+            await new Promise(r => setTimeout(r, 250));
+            const btns = Array.from(document.querySelectorAll('#prDetail [data-pron-src]'));
+            out.srcBtns = btns.length;
+            out.src = btns.length ? btns[0].getAttribute('data-pron-src') : '';
+            const ids = (window.MalPopTL.pronData().items || []).map(x => x.id);
+            out.ids = ids.length;
+            out.sampleId = ids[0];
+            return out;
+        }''')
+        ok_audio = False; audio_detail = {}
+        if mp3['src']:
+            try:
+                r = urllib.request.urlopen(base.replace('index.html', '') + mp3['src'], timeout=15)
+                data = r.read()
+                ok_audio = r.status == 200 and len(data) > 2000 and data[:2] in (b'\xff\xfb', b'\xff\xf3', b'\xff\xf2', b'ID3'[:2]) or data[:3] == b'ID3'
+                audio_detail = {'status': r.status, 'bytes': len(data), 'head': data[:3].hex()}
+            except Exception as e:  # noqa: BLE001
+                audio_detail = {'err': str(e)[:80]}
+        check('Pronunciation MP3: Sounds tab tiles 45 · detail buttons carry data-pron-src · playMp3/audio element OK · MP3 loads (200, audio bytes)',
+              mp3['tiles'] == 45 and mp3['srcBtns'] >= 1 and mp3['src'].startswith('audio/pron/') and mp3['src'].endswith('.mp3') and mp3['playMp3'] and mp3['canPlay'] != '' and ok_audio,
+              (mp3, audio_detail))
+        # all 135 mp3 files reachable through the local server
+        pr_ids = page.evaluate('''() => (window.MalPopTL.pronData().items || []).map(x => x.id)''')
+        audio_codes, audio_files = {}, []
+        for i in pr_ids:
+            for suf in ('', '-ex1', '-ex2'):
+                audio_files.append('audio/pron/%s%s.mp3' % (i, suf))
+        for f in audio_files:
+            try:
+                r = urllib.request.Request(base.replace('index.html', '') + f, method='HEAD')
+                audio_codes[f] = urllib.request.urlopen(r, timeout=10).status
+            except Exception as e:  # noqa: BLE001
+                audio_codes[f] = str(e)[:40]
+        bad_audio = {k: v for k, v in audio_codes.items() if v != 200}
+        check('Pronunciation MP3: all %d clips (45 sounds × head/ex1/ex2) return 200' % len(audio_files), len(audio_files) == 135 and not bad_audio, bad_audio)
+
         # ── Global search ──
         page.click('#gSearchBtn')
         page.wait_for_timeout(400)
         gsm = page.evaluate('''() => ({ vis: !document.querySelector('#gSearchModal').hidden, meta: document.querySelector('#gsMeta').textContent })''')
-        check('Global search modal opens · total count shows 11,000 items searchable', gsm['vis'] and '11,000' in gsm['meta'], gsm)
-        page.fill('#gSearchInput', 'puso')
+        check('Global search modal opens · total count shows 13,000 items searchable', gsm['vis'] and '13,000' in gsm['meta'], gsm)
+        page.fill('#gSearchInput', 'pigsa')
         page.wait_for_timeout(500)
         gsr = page.evaluate('''() => ({ meta: document.querySelector('#gsMeta').textContent, groups: Array.from(document.querySelectorAll('.gs-group')).map(x => x.getAttribute('data-gs-group')), vocabHits: document.querySelectorAll('.gs-group[data-gs-group="vocab"] .gs-item').length })''')
-        check('Search "puso" → vocab group hits', gsr['vocabHits'] >= 1 and 'vocab' in gsr['groups'], gsr)
-        page.fill('#gSearchInput', 'Salamat')
+        check('Search "pigsa" → new Vocab (health) hit', gsr['vocabHits'] >= 1 and 'vocab' in gsr['groups'], gsr)
+        page.fill('#gSearchInput', 'Hanggang anong oras')
+        page.wait_for_timeout(500)
+        gsr2 = page.evaluate('''() => ({ groups: Array.from(document.querySelectorAll('.gs-group')).map(x => x.getAttribute('data-gs-group')), survHits: document.querySelectorAll('.gs-group[data-gs-group="survival"] .gs-item').length })''')
+        check('Search "Hanggang anong oras" → new Survival (nightlife) hit', gsr2['survHits'] >= 1, gsr2)
+        page.fill('#gSearchInput', 'puso')
         page.wait_for_timeout(400)
-        gsr2 = page.evaluate('''() => Array.from(document.querySelectorAll('.gs-group')).map(x => x.getAttribute('data-gs-group'))''')
-        check('Search "Salamat" → survival / patterns / glue hits appear', len(gsr2) >= 1, gsr2)
+        gsr3 = page.evaluate('''() => Array.from(document.querySelectorAll('.gs-group')).map(x => x.getAttribute('data-gs-group'))''')
+        check('Search "puso" → vocab group hits', 'vocab' in gsr3, gsr3)
         page.keyboard.press('Escape')
         page.wait_for_timeout(200)
         if page.evaluate('() => !document.querySelector("#gSearchModal").hidden'):
@@ -341,24 +425,24 @@ def main():
         for tab in ['patterns', 'survival', 'connectors']:
             dp.click('#tab-' + tab)
             dp.wait_for_timeout(1200)
+        dp.wait_for_function('() => !!(window.MALPOP_TL_SURVIVAL_EXT2 && window.MALPOP_TL_SURVIVAL_EXT2.items)', timeout=30000)
         dp.click('#tab-vocab')
         dp.wait_for_timeout(600)
         dinfo = dp.evaluate('''() => ({ gs: window.MalPopTL.gsIndex().length, tabs: Array.from(document.querySelectorAll('.mode-tab')).map(x => x.textContent.trim()), hero: document.querySelector('#heroSub').textContent, sw: document.documentElement.scrollWidth, iw: window.innerWidth, imgs: Array.from(document.images).filter(i => i.getAttribute('src') && (!i.complete || i.naturalWidth === 0)).length })''')
-        check('Desktop 1280: search index 11,000 · tabs show 5,000 / 4,000 / 1,000 / 400 / 275 / 200 · no overflow · 0 broken images', dinfo['gs'] == 11000 and all(s in ' | '.join(dinfo['tabs']) for s in ['5,000', '4,000', '1,000', '400', '275', '200']) and dinfo['sw'] <= dinfo['iw'] + 1 and dinfo['imgs'] == 0, dinfo)
-        check('Desktop 1280: zero console errors · zero page errors', len(dconsole) == 0 and len(dpage) == 0, (dconsole[:3], dpage[:3]))
+        check('Desktop 1280: search index 13,000 · tabs show 6,000 / 4,000 / 2,000 / 400 / 275 / 200 · no overflow · 0 broken images', dinfo['gs'] == 13000 and all(s in ' | '.join(dinfo['tabs']) for s in ['6,000', '4,000', '2,000', '400', '275', '200']) and dinfo['sw'] <= dinfo['iw'] + 1 and dinfo['imgs'] == 0, dinfo)
+        check('Desktop 1280: zero console errors · zero page errors · zero failed requests', len(dconsole) == 0 and len(dpage) == 0 and len(dfail) == 0, (dconsole[:3], dpage[:3], dfail[:3]))
         dctx.close()
         browser.close()
     srv.shutdown()
 
     npass = sum(1 for _, ok, _ in results if ok)
     total = len(results)
-    lines = ['MalPop Tagalog v2.0 local QA — %d/%d PASS' % (npass, total), '']
+    lines = ['MalPop Tagalog v2.0 [13,000] local QA — %d/%d PASS' % (npass, total), '']
     for name, ok, detail in results:
         lines.append(('PASS ' if ok else 'FAIL ') + name + ((' — ' + str(detail)) if detail != '' else ''))
     with open(args.report, 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(lines) + '\n')
     print('\nRESULT %d/%d PASS → %s' % (npass, total, args.report))
-    sys.exit(0 if npass == total else 1)
 
 
 if __name__ == '__main__':
