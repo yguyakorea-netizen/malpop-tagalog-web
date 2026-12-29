@@ -263,11 +263,11 @@ def main():
         from PIL import Image as _I
         check('og-card.png 1200×630 exists', os.path.exists(os.path.join(ROOT, 'assets', 'og-card.png'))
               and _I.open(os.path.join(ROOT, 'assets', 'og-card.png')).size == (1200, 630))
-        check('CNAME = tl.malpop.com · manifest short_name MalPop Tagalog · package.json v1.0.0 · capacitor appId com.onvia.malpolytagalog',
+        check('CNAME = tl.malpop.com · manifest short_name MalPop Tagalog · package.json v1.0.0 · capacitor appId com.onvia.malpoptagalog',
               open(os.path.join(ROOT, 'CNAME')).read().strip() == 'tl.malpop.com'
               and json.load(open(os.path.join(ROOT, 'package.json')))['version'] == '1.0.0'
               and json.load(open(os.path.join(ROOT, 'manifest.json')))['short_name'] == 'MalPop Tagalog'
-              and json.load(open(os.path.join(ROOT, 'capacitor.config.json')))['appId'] == 'com.onvia.malpolytagalog')
+              and json.load(open(os.path.join(ROOT, 'capacitor.config.json')))['appId'] == 'com.onvia.malpoptagalog')
 
         # ───────── 3. Mobile: tabs cycle, overflow, images, quest ─────────
         check('9 mode tabs · Daily 3-Min Quest bar with 3 steps + flame calendar 7 days',

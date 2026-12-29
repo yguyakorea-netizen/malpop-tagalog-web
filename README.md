@@ -33,7 +33,7 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar (weekly freeze) · 🔁 Review Not
 - `data-textbook.js` (60) + `data-textbook-2.js` (215) = **275**
 - `data-connectors-100.js` (100) + `data-connectors-pack2.js` (100) = **200**
 - `assets/` — 3D Philippine-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630 · v2.0 · 11,000)
-- `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` (`com.onvia.malpolytagalog`) · `CNAME` (`tl.malpop.com`) · `robots.txt` · `sitemap.xml`
+- `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` (`com.onvia.malpoptagalog`) · `CNAME` (`tl.malpop.com`) · `robots.txt` · `sitemap.xml`
 - `qa/verify_v20.py` — local QA (Playwright 1280×900 + 390×844) · `qa/verify_live_v20.py` — live QA on https://tl.malpop.com/ · `qa/verify_site.py` — v1.0 historical QA
 
 ## Local run & QA
