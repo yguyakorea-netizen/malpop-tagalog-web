@@ -3,7 +3,7 @@
 Real Tagalog one pop at a time — a mobile-first, zero-build static web app for **10 learner UI languages**
 (`en · ko · ja · zh · es · vi · th · fr · de · pt`).
 
-> Status: **v2.0 — 🏆 13,000-item global search** · https://tl.malpop.com/ · GitHub Pages (`main`, `/` root)
+> Status: **v2.0 — 🏆 13,000-item global search** · 🔊 free-sample native MP3 152 clips (2026-12-30) · https://tl.malpop.com/ · GitHub Pages (`main`, `/` root)
 
 ## Tabs (9) — 13,000 search-index items
 
@@ -24,7 +24,7 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar (weekly freeze) · 🔁 Review Not
 
 ## Files
 
-- `index.html`, `styles.css`, `app.js` — UI + logic (vanilla JS, no CDN, Web Speech API only, TTS `fil-PH` voice priority + native MP3 on the Sounds tab)
+- `index.html`, `styles.css`, `app.js` — UI + logic (vanilla JS, no CDN, Web Speech API only, TTS `fil-PH` voice priority + native MP3 on the Sounds tab + free-sample MP3 map `SAMPLE_AUDIO_MAP` for the first SAMPLE card of every tab)
 - `data-pron.js` (45) · `data-vibe.js` (50) · `data-rizz.js` (30)
 - `data-vocab.js` (500 core + 13 categories) + `data-vocab-2.js … data-vocab-6.js` (2,500) + `data-vocab-pack2.js` (1,000) + `data-vocab-ext1k.js` (1,000) + `data-vocab-ext2.js` (1,000 · 10 new themed packs × 100) = **6,000**
 - `data-patterns.js` (300) + `data-patterns-ext.js` (3,700) = **4,000**
@@ -33,6 +33,7 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar (weekly freeze) · 🔁 Review Not
 - `data-textbook.js` (60) + `data-textbook-2.js` (215) = **275**
 - `data-connectors-100.js` (100) + `data-connectors-pack2.js` (100) = **200**
 - `audio/pron/*.mp3` — 135 native pronunciation clips (45 sounds × head + ex1 + ex2)
+- `audio/sample/*.mp3` — **152 native free-sample MP3s** (Sulafat · 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms trim · 1.56 MB): Survival 19 situations × 2 · Vocab 23 categories × (word + example) · Patterns 3 levels × first 2 × 2 examples · Vibe first 4 sets × 3 temperatures · Rizz all 6 · Regional 4 regions × 2 × (Tagalog + regional) · Textbook first 4 × (textbook + real) · Glue Words all 15 — mapped by exact Tagalog text in `app.js` `SAMPLE_AUDIO_MAP` (152 keys → 153 buttons; « Isang kape, please. » is shared by Patterns & Vibe). Mapped text always plays `<audio>` first at 1.0x / 0.8x (playbackRate, also 0.75x) and 🔁 3x loop; unmapped text falls back to the existing `fil-PH` voice-first TTS.
 - `assets/` — 3D Philippine-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630 · v2.0 · 13,000)
 - `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` (`com.onvia.malpoptagalog`) · `CNAME` (`tl.malpop.com`) · `robots.txt` · `sitemap.xml`
 - `qa/verify_13000.py` — local QA (Playwright 1280×900 + 390×844) · `qa/verify_live_13000.py` — live QA on https://tl.malpop.com/

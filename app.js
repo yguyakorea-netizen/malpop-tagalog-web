@@ -299,6 +299,171 @@
     });
   }
 
+  /* ═══════════════ 🔊 Free-sample native MP3 map (audio/sample/*.mp3 · 152 clips · Sulafat 24 kHz mono 48 kbps −16 LUFS)
+     Every SAMPLE-tier "first exposure" card — Survival 19 situations × 2, Vocab 23 categories × (word + example),
+     Patterns 3 levels × first 2 × 2 examples, Vibe first 4 sets × 3 temperatures, Rizz all 6, Regional 4 regions × 2 × (Tagalog + regional),
+     Textbook first 4 × (textbook + real), Glue Words all 15 — maps its exact Tagalog text → audio/sample/<id>.mp3.
+     Mapped text ALWAYS plays <audio> first (1.0x / 0.8x / 0.75x through playbackRate, 🔁 3x loop); unmapped text falls back to fil-PH-first speechSynthesis. ═══════════════ */
+  var SAMPLE_AUDIO_DIR = 'audio/sample/';
+  var SAMPLE_AUDIO_MAP = {
+    "Nasaan po ang check-in counter?": "sv-airport-01",
+    "May flight po ako papuntang Cebu ng alas-diyes.": "sv-airport-02",
+    "Magandang araw po, ito po ang pasaporte ko.": "sv-immigration-01",
+    "Bisita po ako rito.": "sv-immigration-02",
+    "May reservation po ako. Eto po ang pangalan ko.": "sv-hotel-01",
+    "Pwede po bang mag-check in na?": "sv-hotel-02",
+    "May table po ba para sa dalawa?": "sv-restaurant-01",
+    "Pwede po bang makita ang menu?": "sv-restaurant-02",
+    "Isang taxi po papuntang paliparan, salamat.": "sv-taxi-01",
+    "Pakihatid po ako sa address na ito.": "sv-taxi-02",
+    "Isang kape po, please.": "sv-cafe-01",
+    "Isang malamig na kape po.": "sv-cafe-02",
+    "Magkano po ito?": "sv-shopping-01",
+    "Magkano po ang isang kilo ng mangga?": "sv-shopping-02",
+    "Masakit po ang tiyan ko.": "sv-hospital-01",
+    "Masakit po ang ulo ko.": "sv-hospital-02",
+    "Tulong po! May emergency!": "sv-emergency-01",
+    "Tumawag po kayo ng 911!": "sv-emergency-02",
+    "May bar po ba malapit dito?": "sv-nightlife-01",
+    "Hanggang anong oras po kayo bukas?": "sv-nightlife-02",
+    "Saan po ang pinakamalapit na post office?": "sv-post-01",
+    "Bukas po ba ang post office ngayong Sabado?": "sv-post-02",
+    "Upa po ba ito?": "sv-rent-01",
+    "Available po ba ang bahay na ito?": "sv-rent-02",
+    "Saan po ang pinakamalapit na salon?": "sv-salon-01",
+    "Bukas po ba ang salon ngayon?": "sv-salon-02",
+    "Saan po ang pantalan ng barko?": "sv-boat-01",
+    "Anong oras po ang alis ng barko?": "sv-boat-02",
+    "Saan po ang pinakamalapit na simbahan?": "sv-church-01",
+    "Anong oras po ang misa?": "sv-church-02",
+    "Gusto ko pong mag-order ng pagkain.": "sv-delivery-01",
+    "Puwede po bang mag-order sa app?": "sv-delivery-02",
+    "May aksidente po dito!": "sv-accident-01",
+    "Tulong po!": "sv-accident-02",
+    "Saan po ang barangay hall?": "sv-paperwork-01",
+    "Saan po ang munisipyo?": "sv-paperwork-02",
+    "Maligayang bati po sa inyong kasal!": "sv-wedding-01",
+    "Binabati ko po kayo!": "sv-wedding-02",
+    "kumusta": "voc-greet-01",
+    "Kumusta ka, kaibigan?": "voc-greet-01-ex",
+    "oras": "voc-time-01",
+    "Anong oras na ba ngayon?": "voc-time-01-ex",
+    "kanin": "voc-food-01",
+    "Kumain ako ng tatlong tasang kanin.": "voc-food-01-ex",
+    "paliparan": "voc-travel-01",
+    "Maaga kami pumunta sa paliparan para sa flight.": "voc-travel-01-ex",
+    "trabaho": "voc-work-01",
+    "Maaga akong pumapasok sa trabaho.": "voc-work-01-ex",
+    "telepono": "voc-tech-01",
+    "Nawala ko ang telepono ko sa jeep.": "voc-tech-01-ex",
+    "masaya": "voc-feel-01",
+    "Masaya ang mga bata sa parke.": "voc-feel-01-ex",
+    "bahay": "voc-home-01",
+    "Malaki ang bahay ng lola ko sa probinsiya.": "voc-home-01-ex",
+    "katawan": "voc-body-01",
+    "Malusog ang kaniyang katawan dahil sa ehersisyo.": "voc-body-01-ex",
+    "kumain": "voc-verb-01",
+    "Kumain na kami bago umalis.": "voc-verb-01-ex",
+    "kasama": "voc-noun-001",
+    "Madalas siyang nanonood ng sine kasama niya.": "voc-noun-001-ex",
+    "maganda": "voc-adj-001",
+    "Laging maganda ang sinasabi tungkol kay Tom.": "voc-adj-001-ex",
+    "lamang": "voc-adv-001",
+    "Pasensiya na lamang sa tanong kong personal.": "voc-adv-001-ex",
+    "sinat": "voc-health-001",
+    "May sinat ang bata kaya pahinga muna siya.": "voc-health-001-ex",
+    "aresto": "voc-law-001",
+    "Inaresto ng pulis ang lalaki kahapon.": "voc-law-001-ex",
+    "palayan": "voc-farm-001",
+    "Luntian ang palayan pagkatapos ng ulan.": "voc-farm-001-ex",
+    "liyabe": "voc-tools-001",
+    "Nawala ang liyabe ng pinto ng aming bahay.": "voc-tools-001-ex",
+    "tataw": "voc-kids-001",
+    "Gusto ng bata ang bagong tataw sa tindahan.": "voc-kids-001-ex",
+    "letra": "voc-media-001",
+    "Malinaw ang letra sa karatula ng tindahan.": "voc-media-001-ex",
+    "ikakasal": "voc-wedding-001",
+    "Masaya ang ikakasal na mag-asawa ngayon.": "voc-wedding-001-ex",
+    "mundo": "voc-nature-001",
+    "Iba-iba ang kultura sa buong mundo.": "voc-nature-001-ex",
+    "sobra": "voc-money-001",
+    "May sobra pa sa pera natin ngayong buwan.": "voc-money-001-ex",
+    "sagwan": "voc-sports-001",
+    "Gamit ang sagwan sa paggaod ng bangka.": "voc-sports-001-ex",
+    "Ako si Maria.": "pt-b-01-ex1",
+    "Ako si Ben, taga-Cebu.": "pt-b-01-ex2",
+    "Ikaw ba si Ana?": "pt-b-02-ex1",
+    "Ikaw ba si Guro Cruz?": "pt-b-02-ex2",
+    "Isang kape, please.": "pt-t-01-ex1",
+    "Isang malamig na tubig, please.": "pt-t-01-ex2",
+    "Dalawa po ng pandesal.": "pt-t-02-ex1",
+    "Dalawa po ng tiket papuntang Tagaytay.": "pt-t-02-ex2",
+    "Magandang umaga po, Ginoong Reyes.": "pt-p-01-ex1",
+    "Magandang umaga po, Ginang Cruz.": "pt-p-01-ex2",
+    "Maraming salamat po sa inyong pagtitiwala.": "pt-p-02-ex1",
+    "Maraming salamat po sa inyong tulong.": "pt-p-02-ex2",
+    "Uy! Ang tagal nating hindi nagkita!": "vb-greeting-01-lv0",
+    "Kumusta po kayo? Ang tagal po nating hindi nagkita.": "vb-greeting-01-lv1",
+    "Magandang araw po. Napakasaya kong makita kayong muli.": "vb-greeting-01-lv2",
+    "Isa po ng kape, salamat.": "vb-cafe-01-lv1",
+    "Maaari po ba akong humingi ng isang tasa ng kape?": "vb-cafe-01-lv2",
+    "Pahiram naman ng charger.": "vb-request-01-lv0",
+    "Pwede po ba akong makahiram ng charger?": "vb-request-01-lv1",
+    "Maaari po ba akong makahiram ng inyong charger?": "vb-request-01-lv2",
+    "Sorry, nahuli ako!": "vb-apology-01-lv0",
+    "Paumanhin po, nahuli po ako.": "vb-apology-01-lv1",
+    "Patawad po sa aking pagkaantala.": "vb-apology-01-lv2",
+    "Ang ganda ng ngiti mo, nakakasaya ng araw ko.": "rz-cute-01",
+    "Ikaw ang pinakamagandang bahagi ng araw ko.": "rz-cute-02",
+    "Gusto mo bang mag-kape isang araw?": "rz-smooth-01",
+    "May plano ka na ba ngayong weekend?": "rz-smooth-02",
+    "Napakasaya kong makasama ka ngayong gabi.": "rz-classy-01",
+    "Ang talino mo, nakaka-inspire.": "rz-classy-02",
+    "Ayos lang, sige.": "rg-taglish-01-us",
+    "Okay na, fine.": "rg-taglish-01-other",
+    "Paumanhin, hindi ko sinasadya.": "rg-taglish-02-us",
+    "Sorry, hindi ko sinasadya.": "rg-taglish-02-other",
+    "Magandang umaga sa inyo.": "rg-bisaya-01-us",
+    "Maayong buntag.": "rg-bisaya-01-other",
+    "Magandang gabi sa lahat.": "rg-bisaya-02-us",
+    "Maayong gabii.": "rg-bisaya-02-other",
+    "Magandang umaga.": "rg-ilocano-01-us",
+    "Naimbag a bigat.": "rg-ilocano-01-other",
+    "Magandang hapon.": "rg-ilocano-02-us",
+    "Naimbag a malem.": "rg-ilocano-02-other",
+    "Magandang umaga po.": "rg-ilonggo-01-us",
+    "Maayong aga.": "rg-ilonggo-01-other",
+    "Magandang hapon po.": "rg-ilonggo-02-us",
+    "Maayong hapon.": "rg-ilonggo-02-other",
+    "Magandang araw po, kumusta po kayo?": "tb-01-tb",
+    "Kumusta? Musta?": "tb-01-real",
+    "Ako ay si Maria.": "tb-02-tb",
+    "Ako si Maria, hi!": "tb-02-real",
+    "Paalam, hanggang sa muli.": "tb-03-tb",
+    "Sige, bye!": "tb-03-real",
+    "Maraming salamat po.": "tb-04-tb",
+    "Salamat, ha!": "tb-04-real",
+    "at": "gw-001",
+    "pero": "gw-002",
+    "ngunit": "gw-003",
+    "naman": "gw-021",
+    "lang": "gw-022",
+    "din": "gw-023",
+    "ano": "gw-041",
+    "ewan": "gw-042",
+    "diba": "gw-043",
+    "Saan ka pupunta? / Saan po kayo pupunta?": "gw-061",
+    "Kumusta ka? / Kumusta po kayo?": "gw-062",
+    "Ano ang pangalan mo? / Ano po ang pangalan ninyo?": "gw-063",
+    "una sa lahat": "gw-081",
+    "bago ang lahat": "gw-082",
+    "pangalawa": "gw-083"
+  };
+  function sampleAudioFor(text) {
+    var k = String(text == null ? '' : text).trim();
+    return SAMPLE_AUDIO_MAP[k] ? SAMPLE_AUDIO_DIR + SAMPLE_AUDIO_MAP[k] + '.mp3' : null;
+  }
+
   /* ═══════════════ TTS (Web Speech API — Filipino first: fil-PH → tl-PH → fil → tl · native MP3 first on the Sounds tab) ═══════════════ */
   var voiceCache = {};
   function getVoices() {
@@ -434,6 +599,7 @@
   }
   function speakFrom(el, text, rate, lang) {
     var url = el && el.getAttribute ? el.getAttribute('data-pron-src') : null;
+    if (!url) url = sampleAudioFor(text);   // free-sample native MP3 (audio/sample/*.mp3) → audio first, TTS fallback inside playPronSound
     if (url) { playPronSound(url, text, rate, lang); return; }
     speak(text, rate, lang);
   }
@@ -3071,6 +3237,7 @@
     hf.token++;
     hf.active = false;
     if (hf.timer) { window.clearTimeout(hf.timer); hf.timer = 0; }
+    stopMp3();
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
     hfUpdateBar();
     $$('[data-handsfree]').forEach(function (b) { b.classList.remove('is-on'); b.setAttribute('aria-pressed', 'false'); });
@@ -3079,6 +3246,7 @@
     if (hf.token !== token || !text) return;
     if (!loopSupported()) return;
     try {
+      stopMp3();
       var u = new window.SpeechSynthesisUtterance(String(text));
       u.lang = lang || 'fil-PH'; u.rate = rate; u.pitch = 1;
       var v = voiceFor(u.lang); if (v) u.voice = v;
@@ -3092,14 +3260,46 @@
     hfUpdateBar();
     var wait = function (ms, fn) { hf.timer = window.setTimeout(function () { if (hf.token === token && hf.active) fn(); }, ms); };
     var dur = function (text, rate) { return Math.max(900, Math.min(9000, String(text).length * 55 / rate)); };
-    hfSpeak(cur.en, 1, 'fil-PH', token);
-    wait(dur(cur.en, 1) + HF_GAP, function () {
-      hfSpeak(cur.mean, 1, cur.meaningLang || 'en-US', token);
-      wait(dur(cur.mean, 1) + HF_GAP, function () {
-        hfSpeak(cur.en, 0.8, 'fil-PH', token);
-        wait(dur(cur.en, 0.8) + 250, function () {
-          hf.idx++;
-          hfNext(token);
+    // Say one line: a mapped Tagalog line plays its native sample MP3 (<audio>, playbackRate 1.0x / 0.8x) and advances on real end;
+    // everything else (meanings, unmapped lines, MP3 failure) uses TTS with the existing duration estimate.
+    function say(text, rate, lang, next) {
+      lang = lang || 'fil-PH';
+      if (isFilLang(lang)) {
+        var surl = sampleAudioFor(text);
+        if (surl) {
+          var fired = false, guard = 0;
+          var go = function () {
+            if (fired || hf.token !== token) return;
+            fired = true; if (guard) { window.clearTimeout(guard); guard = 0; }
+            next();
+          };
+          var started = playMp3(surl, rate, go, function () {
+            if (fired || hf.token !== token) return;
+            fired = true; if (guard) { window.clearTimeout(guard); guard = 0; }
+            hfSpeak(text, rate, lang, token);
+            wait(dur(text, rate) + 60, next);
+          });
+          if (started) {
+            guard = window.setTimeout(go, Math.max(2500, dur(text, rate) * 2 + 2000));
+            hf.timer = guard;
+            return;
+          }
+        }
+      }
+      hfSpeak(text, rate, lang, token);
+      wait(dur(text, rate), next);
+    }
+    say(cur.en, 1, 'fil-PH', function () {
+      wait(HF_GAP, function () {
+        say(cur.mean, 1, cur.meaningLang || 'en-US', function () {
+          wait(HF_GAP, function () {
+            say(cur.en, 0.8, 'fil-PH', function () {
+              wait(250, function () {
+                hf.idx++;
+                hfNext(token);
+              });
+            });
+          });
         });
       });
     });
@@ -3144,6 +3344,7 @@
     if (!hf.active) return;
     var token = hf.token;
     if (hf.timer) { window.clearTimeout(hf.timer); hf.timer = 0; }
+    stopMp3();
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
     hf.idx++;
     hfNext(token);
@@ -3429,9 +3630,10 @@
     // 🔁 3x loop buttons
     var lb3 = tgt.closest('[data-loop3]');
     if (lb3) {
-      var lurl = lb3.getAttribute('data-pron-src');
-      if (lurl) speakLoop3Mp3(lb3.getAttribute('data-loop3'), lb3, lurl);
-      else speakLoop3(lb3.getAttribute('data-loop3'), lb3);
+      var l3text = lb3.getAttribute('data-loop3');
+      var lurl = lb3.getAttribute('data-pron-src') || sampleAudioFor(l3text);
+      if (lurl) speakLoop3Mp3(l3text, lb3, lurl);
+      else speakLoop3(l3text, lb3);
       return;
     }
 
@@ -3706,6 +3908,14 @@
     playMp3: playMp3,
     stopMp3: stopMp3,
     playPronSound: playPronSound,
+    sampleAudioFor: sampleAudioFor,
+    sampleAudioMap: SAMPLE_AUDIO_MAP,
+    playSample: function (text, rate) {
+      var u = sampleAudioFor(text);
+      if (!u) return false;
+      playPronSound(u, text, rate || 1, 'fil-PH');
+      return true;
+    },
     FIL_VOICE_NOTE: FIL_VOICE_NOTE,
     mp3State: function () { return { src: mp3.el ? mp3.el.src : '', rate: mp3.el ? mp3.el.playbackRate : 0, paused: mp3.el ? mp3.el.paused : true, t: mp3.el ? mp3.el.currentTime : 0, dur: mp3.el ? mp3.el.duration : 0, ready: mp3.el ? mp3.el.readyState : 0, err: mp3.el && mp3.el.error ? mp3.el.error.code : 0 }; },
     _resetVoiceCache: function () { voiceCache = {}; },
