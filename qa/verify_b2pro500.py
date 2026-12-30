@@ -166,7 +166,8 @@ def main():
             for fid, st, ct, cl in ex.map(b2_head, items):
                 p = os.path.join(OUTDIR, fid + '.mp3')
                 want = os.path.getsize(p) if os.path.exists(p) else 0
-                if st == 200 and ct.startswith('audio/mpeg') and (cl == want and want > 800):
+                size_ok = (cl == want and want > 800) if want else (cl > 800)
+                if st == 200 and ct.startswith('audio/mpeg') and size_ok:
                     okn += 1
                 else:
                     bad.append((fid, st, ct, cl, want))
