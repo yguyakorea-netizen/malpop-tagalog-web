@@ -9,12 +9,12 @@ Checks
      · 1호기~4호기 anchors unchanged · 5호기 Rizz 70 / 6호기 Vibe 150 still mapped
      · B2 5차 (7호기) anchors mapped (sv-bank-07 … sv-beach-99 · pt-b-665-ex1 … pt-b-690-ex2)
      · sv-beach-100 held for the next wave (not mapped) · audio/b2_map.json mirrors 4,720 keys
-     · index.html app.js?v=20261230b2pro4720 · styles.css?v=20261230btn · id="vipPass" · legacy sha256 unchanged
+     · index.html app.js?v=20261231polish4 · styles.css?v=20261230btn · id="vipPass" · legacy sha256 unchanged
   B. Backblaze B2 via S3 ListObjectsV2 (Class C only — NO per-file HTTP HEAD loop, to protect the 2,500/day Class B cap):
      prefix tagalog/audio/b2/ = exactly 4,720 keys · every mapped id exists · object size == local out mp3
      (B2 5차 1,000 from work-tl-b2-4500/out · 4호기 1,000 · 3호기 1,000 · 2호기 1,000 · 1호기 500 · Rizz 70 · Vibe 150).
      With --http (Class B · only when the daily cap is available): 3 anchor URLs HEAD → 200 audio/mpeg + CORS preflight.
-  C. Playwright (default, offline for B2): page loads app.js?v=20261230b2pro4720 · MalPopTL.b2AudioMap 4,720 keys
+  C. Playwright (default, offline for B2): page loads app.js?v=20261231polish4 · MalPopTL.b2AudioMap 4,720 keys
      · sampleAudioFor(): local-first → 1호기…4호기 → B2 5차 (sv-bank-07 / sv-beach-99 / pt-b-665-ex1 / pt-b-690-ex2) → null
      · guest sv-bank-07 locked · Pro unlock → sv-bank-07, sv-beach-99, sv-bank-06 cards rendered from B2 map text
      · Patterns pt-b-665 (May susi ba sila mamaya.) & pt-b-690 rendered · 0 console/page errors · no overflow
@@ -35,7 +35,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LIVE = 'https://tl.malpop.com/'
-VER = 'app.js?v=20261230b2pro4720'
+VER = 'app.js?v=20261231polish4'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/tagalog/'
 B2_DIR = 'audio/b2/'
 BUCKET = 'malpop-audio'
