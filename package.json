@@ -2,7 +2,7 @@
   "name": "malpop-tagalog-web",
   "version": "2.1.0",
   "private": true,
-  "description": "MalPop Tagalog v2.1 — mobile-first Tagalog learning web app for 10 learner UI languages (Capacitor/Android-ready, zero build step). 16,000 search items (7,000 vocab · 3,000 survival · 5,000 patterns).",
+  "description": "MalPop Tagalog v2.1 — mobile-first Tagalog learning web app for 10 learner UI languages (Capacitor/Android-ready, zero build step). 16,070 search items (7,000 vocab · 3,000 survival · 5,000 patterns).",
   "scripts": {
     "serve": "python3 -m http.server 8790",
     "qa": "python3 qa/verify_16000.py",
