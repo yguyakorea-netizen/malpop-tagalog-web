@@ -190,8 +190,8 @@ main { padding: 0 16px 42px; }
 .tip-box { margin-top: 9px; display: flex; gap: 7px; align-items: flex-start; background: var(--bg-2); border: 1px dashed var(--sand-line); border-radius: 14px; padding: 8px 10px; }
 .tip-tag { flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; color: var(--sand-ink); background: var(--sand); padding: 2px 6px; border-radius: 6px; margin-top: 1px; line-height: 1.4; white-space: nowrap; }
 .tip-box p { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); font-weight: 500; }
-.actions { display: flex; gap: 6px; margin-top: 11px; }
-.act { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 6px; min-height: 46px; border-radius: 13px; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; line-height: 1.15; transition: transform .12s; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.act { flex: 1 1 auto; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 6px; min-height: 46px; border-radius: 13px; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; line-height: 1.15; transition: transform .12s; }
 .act:active { transform: scale(.97); }
 .act-primary { background: var(--accent-btn); color: var(--on-accent); box-shadow: 0 8px 16px -10px rgba(206,68,11,.9); }
 .act-soft { background: var(--accent-soft); color: var(--accent-d); }
@@ -607,7 +607,7 @@ body.modal-open { overflow: hidden; }
 .pat-ex-h { font-size: 16.5px; font-weight: 800; line-height: 1.35; color: var(--ink); word-break: normal; overflow-wrap: anywhere; }
 .pat-ex-p { margin-top: 1px; font-size: 12.5px; font-weight: 800; color: var(--accent-d); line-height: 1.35; }
 .pat-ex-t { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.45; }
-.pat-ex-acts { display: flex; gap: 6px; margin-top: 7px; }
+.pat-ex-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
 .pat-ex-acts .act { min-height: 46px; font-size: 12px; }
 .pat-card.is-locked .pat-ex-h, .pat-card.is-locked .pat-ex-p, .pat-card.is-locked .pat-ex-t, .pat-card.is-locked .tip-box p { filter: blur(4.5px); opacity: .62; user-select: none; pointer-events: none; }
 .pat-card.is-locked { cursor: pointer; }
