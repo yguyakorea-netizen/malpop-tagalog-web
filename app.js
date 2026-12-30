@@ -1,6 +1,6 @@
-/* MalPop Tagalog v2.1 — app logic · 16,070-item edition (Vocab 7,000 · Patterns 5,000 · Survival 3,000)
+/* MalPop Tagalog v2.1 — app logic · 16,120-item edition (Vocab 7,000 · Patterns 5,000 · Survival 3,000)
    Pure vanilla JS. No external requests, no CDN (Web Speech API only).
-   Data files: data-pron.js (45) · data-vocab.js (500 · 10 categories) · data-vibe.js (50) · data-rizz.js (100) ·
+   Data files: data-pron.js (45) · data-vocab.js (500 · 10 categories) · data-vibe.js (50) + data-vibe-2.js (+50 → 100) · data-rizz.js (100) ·
    data-patterns.js (300 = 3 levels × 100 · 600 examples) · data-survival.js (240, 9 situations + Klook affiliate banner) ·
    data-regional.js (100, Tagalog vs Taglish · Cebuano/Bisaya · Ilocano · Hiligaynon) · data-textbook.js (60) · data-connectors-100.js lazy (100) ·
    TTS: Web Speech API (fil-PH + 10 UI-locale voices for hands-free meanings). */
@@ -330,7 +330,7 @@
      Vibe first 4 sets × 3 temperatures, Rizz all 6, Regional 4 regions × 2 × (Tagalog + regional),
      Textbook first 4 × (textbook + real), Glue Words all 15 × (word + example: gw-001 … gw-083 + gw-001-ex … gw-083-ex) — maps its exact Tagalog text → audio/sample/<id>.mp3.
      Mapped text ALWAYS plays <audio> first (1.0x / 0.8x / 0.75x through playbackRate, 🔁 3x loop); unmapped text falls back to the smart fil-PH speechSynthesis voice.
-     +3,500 PRO clips (2026-12-30 · 1호기 500 + 2호기 1,000 + 3호기 1,000 + 4호기 1,000) live on Backblaze B2 → see B2_AUDIO_MAP below (local audio/sample first → B2 stream → TTS). ═══════════════ */
+     +3,720 PRO clips (2026-12-30 · 1호기 500 + 2호기 1,000 + 3호기 1,000 + 4호기 1,000 + 5호기 70 Rizz + 6호기 150 Vibe) live on Backblaze B2 → see B2_AUDIO_MAP below (local audio/sample first → B2 stream → TTS). ═══════════════ */
   var SAMPLE_AUDIO_DIR = 'audio/sample/';
   var SAMPLE_AUDIO_MAP = {
     "Nasaan po ang check-in counter?": "sv-airport-01",
@@ -716,8 +716,9 @@
      Streamed from the public Backblaze B2 bucket `malpop-audio`:
      https://f004.backblazeb2.com/file/malpop-audio/tagalog/audio/b2/<id>.mp3 (CORS + Range enabled · audio/mpeg).
      5호기 70: Rizz +70 (rz-cute-11 … rz-classy-33 — 100-line Rizz expansion · 34 cute · 33 smooth · 33 classy · all PRO).
-     Playback order: repo-local audio/sample/*.mp3 (SAMPLE_AUDIO_MAP · 367 clips) FIRST → B2 stream (this map · 3,570 clips) → smart fil-PH TTS.
-     Mirror of audio/b2_map.json (3,570 keys). ═══════════════ */
+     6호기 150: 🌡️ Vibe +150 (data-vibe-2.js vb-family-01 … vb-online-05 — 10 new categories × 5 sets · casual/polite/formal · 10 SAMPLE / 40 PRO sets · all lines).
+     Playback order: repo-local audio/sample/*.mp3 (SAMPLE_AUDIO_MAP · 367 clips) FIRST → B2 stream (this map · 3,720 clips) → smart fil-PH TTS.
+     Mirror of audio/b2_map.json (3,720 keys). ═══════════════ */
   var B2_AUDIO_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/tagalog/';
   var B2_AUDIO_DIR = 'audio/b2/';
   var B2_AUDIO_MAP = {
@@ -4290,7 +4291,157 @@
     "Ang linaw ng pag-iisip mo, talagang hinahangaan kita.": "rz-classy-30",
     "Nawa'y maging maganda ang gabi mo, hanggang sa muli.": "rz-classy-31",
     "Salamat sa kabutihang ipinapakita mo sa lahat.": "rz-classy-32",
-    "Sana marami pa tayong pagkakataong magkita tulad ngayon.": "rz-classy-33"
+    "Sana marami pa tayong pagkakataong magkita tulad ngayon.": "rz-classy-33",
+    "Ma, puwede pahingi ng baon?": "vb-family-01-cas",
+    "Ma, puwede po bang humingi ng baon para sa school?": "vb-family-01-pol",
+    "Inay, maaari po ba akong humingi ng kaunting baon para sa susunod na linggo?": "vb-family-01-for",
+    "Ma, late ako uuwi ngayon ha!": "vb-family-02-cas",
+    "Ma, uuwi po ako nang medyo late ngayon dahil sa trabaho.": "vb-family-02-pol",
+    "Inay, ipinapaalam ko po na uuwi ako nang bahagyang huli ngayong gabi.": "vb-family-02-for",
+    "Busog na 'ko, Ma. Ayos na!": "vb-family-03-cas",
+    "Salamat po, Ma, busog na po ako.": "vb-family-03-pol",
+    "Maraming salamat po, ngunit hindi na po ako makakakuha pa ng kanin — busog na po ako.": "vb-family-03-for",
+    "Lola, ang sarap ng luto mo!": "vb-family-04-cas",
+    "Lola, napakasarap po ng niluto ninyo.": "vb-family-04-pol",
+    "Lola, lubos po akong humahanga sa inyong pagluluto — napakasarap po ng handa ninyo.": "vb-family-04-for",
+    "Uy, pakinggan niyo 'to — may pag-uusapan tayo.": "vb-family-05-cas",
+    "Tara po, mag-usap po tayo saglit tungkol sa isang bagay.": "vb-family-05-pol",
+    "Kami po ay magpapatawag ng maikling pagpupulong ng pamilya upang pag-usapan ang isang mahalagang usapin.": "vb-family-05-for",
+    "Magkano 'tong isda, Manang?": "vb-market-01-cas",
+    "Magkano po ang isdang ito, Manang?": "vb-market-01-pol",
+    "Paumanhin po, maaari po bang malaman ang halaga ng isdang ito?": "vb-market-01-for",
+    "Tawad naman, Kuya — fifty na lang!": "vb-market-02-cas",
+    "Puwede po bang makatawad, Kuya? Babaan po nang kaunti.": "vb-market-02-pol",
+    "Maaari po ba akong makiusap ng kaunting bawas sa presyo?": "vb-market-02-for",
+    "May sariwa bang gulay ngayon?": "vb-market-03-cas",
+    "May sariwa po ba kayong gulay ngayon?": "vb-market-03-pol",
+    "Maaari po bang itanong kung may sariwang gulay kayo ngayong araw?": "vb-market-03-for",
+    "Pahingi ng plastic, please.": "vb-market-04-cas",
+    "Pahingi po ng supot, salamat.": "vb-market-04-pol",
+    "Maaari po ba akong humingi ng supot para sa mga pinamili?": "vb-market-04-for",
+    "Sariwa ba 'tong baboy?": "vb-market-05-cas",
+    "Sariwa po ba ang karneng baboy na ito?": "vb-market-05-pol",
+    "Maaari po bang malaman kung sariwa ang karneng ito?": "vb-market-05-for",
+    "Dadaan ba 'to sa mall?": "vb-transport-01-cas",
+    "Dadaan po ba ito sa mall?": "vb-transport-01-pol",
+    "Maaari po bang itanong kung dadaan ang sasakyang ito sa mall?": "vb-transport-01-for",
+    "Dito na 'ko, Kuya!": "vb-transport-02-cas",
+    "Para po! Dito na po ako bababa, salamat.": "vb-transport-02-pol",
+    "Paumanhin po, maaari po ba akong ibaba sa kanto?": "vb-transport-02-for",
+    "Grabe ang traffic ngayon!": "vb-transport-03-cas",
+    "Napakabigat po ng traffic ngayon, ano po?": "vb-transport-03-pol",
+    "Mukhang napakatagal po ng daloy ng trapiko ngayong araw.": "vb-transport-03-for",
+    "Magkano 'to pagdating sa plaza?": "vb-transport-04-cas",
+    "Magkano po ang pamasahe papunta sa plaza?": "vb-transport-04-pol",
+    "Maaari po bang malaman ang pamasahe hanggang sa plaza?": "vb-transport-04-for",
+    "Kuya, dahan-dahan lang!": "vb-transport-05-cas",
+    "Kuya, paki-dahan po ang takbo, salamat.": "vb-transport-05-pol",
+    "Paumanhin po, maaari po bang bawasan ang bilis ng pagmamaneho?": "vb-transport-05-for",
+    "Isang tapsilog, please!": "vb-food-01-cas",
+    "Isa po ng tapsilog, salamat.": "vb-food-01-pol",
+    "Maaari po ba akong umorder ng isang tapsilog?": "vb-food-01-for",
+    "Pa-dagdag ng rice!": "vb-food-02-cas",
+    "Pahingi po ng dagdag na kanin, salamat.": "vb-food-02-pol",
+    "Maaari po ba akong humingi ng dagdag na kanin?": "vb-food-02-for",
+    "Maanghang ba 'to?": "vb-food-03-cas",
+    "Maanghang po ba ang ulam na ito?": "vb-food-03-pol",
+    "Maaari po bang malaman kung maanghang ang ulam na ito?": "vb-food-03-for",
+    "Bill na, please!": "vb-food-04-cas",
+    "Pahingi po ng bill namin, salamat.": "vb-food-04-pol",
+    "Maaari po ba naming makuha ang aming bill?": "vb-food-04-for",
+    "Ang sarap nito, ah!": "vb-food-05-cas",
+    "Napakasarap po ng pagkain, salamat.": "vb-food-05-pol",
+    "Napakasarap po ng inyong handa — lubos po akong nagpapasalamat.": "vb-food-05-for",
+    "Ma'am, ulit nga po?": "vb-school-01-cas",
+    "Ma'am, pakiulit po nang dahan-dahan?": "vb-school-01-pol",
+    "Ma'am, maaari po bang ulitin ang huling bahagi nang bahagyang dahan-dahan?": "vb-school-01-for",
+    "Uy, pahiram ng notes mo!": "vb-school-02-cas",
+    "Puwede po bang makihiram ng notes ninyo?": "vb-school-02-pol",
+    "Maaari po ba akong makiusap na makita ang inyong mga tala?": "vb-school-02-for",
+    "Sir, puwede pa-extend ng deadline?": "vb-school-03-cas",
+    "Sir, maaari po kayang i-extend ng dalawang araw ang deadline?": "vb-school-03-pol",
+    "Magalang po akong humihingi ng dalawang araw na palugit para sa proyekto.": "vb-school-03-for",
+    "Ma'am, ito na 'yung assignment ko!": "vb-school-04-cas",
+    "Ma'am, narito po ang aking takdang-aralin.": "vb-school-04-pol",
+    "Ma'am, ipinapasa ko po ang aking takdang-aralin sa takdang oras.": "vb-school-04-for",
+    "Ano'ng covered sa exam?": "vb-school-05-cas",
+    "Ano po ang mga kailangang aralin para sa exam?": "vb-school-05-pol",
+    "Maaari po bang malaman ang mga saklaw ng darating na pagsusulit?": "vb-school-05-for",
+    "Ang init ng ulo ko, parang nilalagnat ako.": "vb-health-01-cas",
+    "Mukhang nilalagnat po ako — mainit po ang katawan ko.": "vb-health-01-pol",
+    "Pakiramdam ko po ay may lagnat ako, at mataas ang aking temperatura.": "vb-health-01-for",
+    "May gamot ba para sa sakit ng ulo?": "vb-health-02-cas",
+    "Pahingi po ng gamot sa sakit ng ulo, salamat.": "vb-health-02-pol",
+    "Maaari po ba akong makahingi ng gamot para sa pananakit ng ulo?": "vb-health-02-for",
+    "Puwede ba magpa-check-up bukas?": "vb-health-03-cas",
+    "Puwede po bang magpa-check-up bukas?": "vb-health-03-pol",
+    "Maaari po ba akong magpareserba ng check-up para bukas?": "vb-health-03-for",
+    "Masakit tiyan ko, parang nasusuka ako.": "vb-health-04-cas",
+    "Masakit po ang tiyan ko at parang nasusuka po ako.": "vb-health-04-pol",
+    "Sumasakit po ang aking tiyan at may pakiramdam po akong nasusuka.": "vb-health-04-for",
+    "Ilan beses 'to iinum?": "vb-health-05-cas",
+    "Ilan po beses itong iinumin at kailan po?": "vb-health-05-pol",
+    "Maaari po bang linawin kung ilang beses at kailan iinumin ang gamot?": "vb-health-05-for",
+    "Ate, pahingi ng sandok!": "vb-neighbor-01-cas",
+    "Ate, puwede po bang makihiram ng sandok?": "vb-neighbor-01-pol",
+    "Paumanhin po, maaari po ba akong makiusap na makihiram ng sandok?": "vb-neighbor-01-for",
+    "Ate, hinaan naman ang tugtog, ha?": "vb-neighbor-02-cas",
+    "Puwede po bang hinaan ang tugtog? Natutulog na po kasi ang bata.": "vb-neighbor-02-pol",
+    "Paumanhin po, maaari po bang bawasan ang lakas ng musika dahil oras na po ng pagtulog?": "vb-neighbor-02-for",
+    "Ate, tulungan na kita sa dala.": "vb-neighbor-03-cas",
+    "Puwede po ba akong tumulong sa inyong dala?": "vb-neighbor-03-pol",
+    "Maaari po ba akong mag-alok ng tulong sa inyong mga pinamili?": "vb-neighbor-03-for",
+    "Wala bang kuryente sa inyo?": "vb-neighbor-04-cas",
+    "May kuryente po ba sa inyo? Wala po kasi sa amin.": "vb-neighbor-04-pol",
+    "Maaari po bang itanong kung may kuryente sa inyong bahay? Wala po kasi sa amin.": "vb-neighbor-04-for",
+    "Ate, may parcel ka — iniwan ni Kuya rider.": "vb-neighbor-05-cas",
+    "Ate, may iniwan pong parcel sa akin para sa inyo.": "vb-neighbor-05-pol",
+    "Paumanhin po, iniwan po ng rider ang inyong parcel sa aming bahay para sa inyo.": "vb-neighbor-05-for",
+    "Nasaan na 'yung rider?": "vb-delivery-01-cas",
+    "Nasaan na po kaya ang rider?": "vb-delivery-01-pol",
+    "Maaari po bang malaman kung nasaan na ang inyong rider?": "vb-delivery-01-for",
+    "Kuya, iwan mo na lang sa guard!": "vb-delivery-02-cas",
+    "Kuya, paki-iwan na lang po sa guard, salamat.": "vb-delivery-02-pol",
+    "Maaari po bang ipagbilin na lamang sa guard ang aking parcel?": "vb-delivery-02-for",
+    "Tama, number 12, green gate!": "vb-delivery-03-cas",
+    "Opo, number 12 po, may berdeng gate po.": "vb-delivery-03-pol",
+    "Opo, ang aking tirahan ay number 12, may berdeng gate po.": "vb-delivery-03-for",
+    "Wala 'yung fries sa order ko!": "vb-delivery-04-cas",
+    "Nawawala po ang fries sa order ko — paano po ito?": "vb-delivery-04-pol",
+    "Nais ko po sanang iulat na kulang ang aking order — walang kasamang fries.": "vb-delivery-04-for",
+    "Refund na lang, please.": "vb-delivery-05-cas",
+    "Puwede po bang makahingi ng refund?": "vb-delivery-05-pol",
+    "Maaari po ba akong humiling ng refund dahil hindi kumpleto ang aking order?": "vb-delivery-05-for",
+    "Puwede pa-GCash na lang?": "vb-money-01-cas",
+    "Puwede po bang sa GCash na lang ang bayad?": "vb-money-01-pol",
+    "Maaari po ba bang ipadala na lamang sa GCash ang bayad?": "vb-money-01-for",
+    "Puwede pahiram ng isang libo? Babayaran ko sa sweldo.": "vb-money-02-cas",
+    "Puwede po bang makahiram ng isang libo? Ibabalik ko po sa sweldo.": "vb-money-02-pol",
+    "Maaari po ba akong makiusap ng pautang na isang libo? Ibabalik ko po ito sa araw ng sahod.": "vb-money-02-for",
+    "Kailan ba due 'yung bill?": "vb-money-03-cas",
+    "Kailan po ba ang due date ng bill?": "vb-money-03-pol",
+    "Maaari po bang malaman kung kailan ang takdang araw ng pagbabayad?": "vb-money-03-for",
+    "Uy, paalala lang sa utang ha!": "vb-money-04-cas",
+    "Paalala lang po sa inyong utang, salamat.": "vb-money-04-pol",
+    "Magalang po akong magpapaalala tungkol sa natitirang balanse.": "vb-money-04-for",
+    "May panukli ka ba para sa isang libo?": "vb-money-05-cas",
+    "May panukli po ba kayo para sa isang libo?": "vb-money-05-pol",
+    "Maaari po bang makahingi ng panukli para sa isang libong piso?": "vb-money-05-for",
+    "Oo, game ako!": "vb-online-01-cas",
+    "Sige po, okay po sa akin.": "vb-online-01-pol",
+    "Sumasang-ayon po ako sa inyong mungkahi.": "vb-online-01-for",
+    "Pahingi ng file, please.": "vb-online-02-cas",
+    "Puwede po pahingi ng file sa chat?": "vb-online-02-pol",
+    "Maaari po ba bang ipadala ang file sa chat?": "vb-online-02-for",
+    "Sorry, ngayon lang ako nakakita!": "vb-online-03-cas",
+    "Paumanhin po, ngayon lang po ako nakarating ng reply.": "vb-online-03-pol",
+    "Humihingi po ako ng paumanhin sa aking huling pagtugon.": "vb-online-03-for",
+    "Video call tayo?": "vb-online-04-cas",
+    "Puwede po ba tayong mag-video call?": "vb-online-04-pol",
+    "Maaari po ba tayong magpulong sa pamamagitan ng video call?": "vb-online-04-for",
+    "Sige, bye na muna!": "vb-online-05-cas",
+    "Sige po, salamat, paalam muna.": "vb-online-05-pol",
+    "Maraming salamat po sa inyong oras — hanggang sa muli.": "vb-online-05-for"
   };
   function b2AudioFor(text) {
     var k = String(text == null ? '' : text).trim();
@@ -5571,7 +5722,7 @@
     }
   }
 
-  /* ═══════════════ VIBE SLIDER (50) + RIZZ (30) ═══════════════ */
+  /* ═══════════════ VIBE SLIDER (100) + RIZZ (30) ═══════════════ */
   function vbFiltered() {
     var items = vibeData().items;
     if (state.vibeCat === 'all') return items;
@@ -5792,7 +5943,7 @@
        "flame freeze" (1 per week, refilled every Monday); otherwise the streak simply starts again — no punishment, no energy.
      · Review Notebook: localStorage malpop_tl_srs_v1 {items:{id:{box,due,wrong,right,seen,ko,rom,meaning,src}}, day:{date,count}}
        Spacing 1 → 3 → 7 → 14 days. Correct → next stage; wrong → back to 1 day. Free 10 reviews a day, unlimited with Pro.
-     · Vibe Lab Quiz: 🌡️ active quiz built from the 50 Vibe sets (data-vibe.js).
+     · Vibe Lab Quiz: 🌡️ active quiz built from the 100 Vibe sets (data-vibe.js).
        5 questions a day → 3 choices (temperature or sentence) → wrong answer explains why, 1.0x / 0.8x listen,
        3-temperature comparison, ⭐ save this set, and the missed sentence lands in the Review Notebook.
        Pro unlocks unlimited rounds across all 50 situations. */
@@ -6255,7 +6406,7 @@
     host.innerHTML = top;
   }
 
-  /* ───────── 🌡️ Vibe Lab Quiz — active quiz on the 50 Vibe sets ───────── */
+  /* ───────── 🌡️ Vibe Lab Quiz — active quiz on the 100 Vibe sets ───────── */
   function toneSets() { return vibeData().items; }
   function toneById(id) { return vbById(id); }
   function ensureTone(cb) { if (cb) cb(); }

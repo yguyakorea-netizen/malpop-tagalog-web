@@ -1,17 +1,17 @@
-# MalPop Tagalog — tl.malpop.com (v2.1 · 16,070-item club)
+# MalPop Tagalog — tl.malpop.com (v2.1 · 16,120-item club)
 
 Real Tagalog one pop at a time — a mobile-first, zero-build static web app for **10 learner UI languages**
 (`en · ko · ja · zh · es · vi · th · fr · de · pt`).
 
-> Status: **v2.1 — 🏆 16,070-item global search** (Vocab 7,000 · Patterns 5,000 · Survival 3,000 · **💘 Rizz 100** · 2026-12-30) · 🔊 native MP3 **4,072 clips** (135 pronunciation + 367 repo-local free-sample + **3,570 PRO on Backblaze B2** incl. **Rizz +70**) · home 「💘 Rizz · 100」 quick-open CTA · https://tl.malpop.com/ · GitHub Pages (`main`, `/` root)
+> Status: **v2.1 — 🏆 16,120-item global search** (Vocab 7,000 · Patterns 5,000 · Survival 3,000 · **💘 Rizz 100** · 2026-12-30) · 🔊 native MP3 **4,222 clips** (135 pronunciation + 367 repo-local free-sample + **3,720 PRO on Backblaze B2** incl. **Rizz +70** · **Vibe +150**) · home 「💘 Rizz · 100」 quick-open CTA · https://tl.malpop.com/ · GitHub Pages (`main`, `/` root)
 
-## Tabs (9) — 16,070 search-index items
+## Tabs (9) — 16,120 search-index items
 
 | # | Tab | Items | Notes |
 |---|-----|-------|-------|
 | 1 | 🔤 Sounds — pronunciation · stress · ng/po | 45 | 5 groups × 9: five pure vowels · glottal stop (impit) · ng · stress & four accents (malumay · malumi · mabilis · maragsa) · po & opo · native MP3 `audio/pron/*.mp3` (135 clips = 45 sounds × head + ex1 + ex2) with 1.0x / 0.8x / 🔁 3x · `fil-PH` voice-first TTS fallback |
 | 2 | 📚 Vocab | 7,000 | 33 categories: 10 classic topics × 50 + 🏃 Action verbs 500 + 📦 Nouns 3,173 · 🎨 Adjectives 800 · ✨ Adverbs 77 + **10 themed packs × 100** (🩺 health · ⚖️ law · 🌾 farm · 🛠️ tools · 🧸 kids · 📰 media · 💍 wedding · 🌿 nature · 💰 money · ⚽ sports) + **10 everyday packs × 100** (👗 clothes · 🍳 kitchen · 🎓 school · 🐾 animals · ⛅ weather · 🎵 music · 🎉 party · 💕 romance · 🧠 character · ⛪ faith) · **165 SAMPLE / 6,835 PRO** · 10-language meanings (`m_*`) + 10-language example translations (`ex_*`) · lazy chunks `data-vocab-2…6.js` (2,500) + `data-vocab-pack2.js` (1,000) + `data-vocab-ext1k.js` (1,000) + `data-vocab-ext2.js` (1,000) + `data-vocab-ext3.js` (1,000) |
-| 3 | 🌡️ Vibe + 💘 Rizz + Vibe Lab Quiz | 50 + 100 | 10 categories × 5 temperature trios · 💘 Rizz 100 (cute 34 · smooth 33 · classy 33: base 30 + **+70 new** 2026-12-30 `rz-cute-11` … `rz-classy-33` · 6 SAMPLE / 94 PRO · +70 B2 MP3) · home 「💘 Rizz · 100」 quick-open CTA |
+| 3 | 🌡️ Vibe + 💘 Rizz + Vibe Lab Quiz | 100 + 100 | 20 categories × 5 temperature trios (50 base + **+50 new** 2026-12-30 `data-vibe-2.js` · 20 SAMPLE / 80 PRO · **+150 B2 MP3**) · 💘 Rizz 100 (cute 34 · smooth 33 · classy 33: base 30 + **+70 new** 2026-12-30 `rz-cute-11` … `rz-classy-33` · 6 SAMPLE / 94 PRO · +70 B2 MP3) · home 「💘 Rizz · 100」 quick-open CTA |
 | 4 | 🧩 Core Patterns | 5,000 | Beginner 1,400 · Travel 1,300 · Polite 1,300 · **🏠 Daily life 1,000** · 2 examples each (10,000 examples) · 30 SAMPLE / 4,970 PRO · lazy `data-patterns-ext.js` (+3,700) + `data-patterns-ext2.js` (+1,000 daily) |
 | 5 | 🧳 Travel Survival | 3,000 | 29 situations: airport 115 · immigration 110 · hotel 115 · restaurant 115 · taxi 110 · café 110 · shopping 115 · hospital 110 · emergency 100 + **10 situations × 100** (🍸 nightlife · 📦 post · 🏠 rent · 💇 salon · 🚤 boat · ⛪ church · 🛵 delivery · 🚨 accident · 🧾 paperwork · 💒 wedding) + **10 situations × 100** (🏦 bank · 🎒 school & parents · 🏋️ gym · 🚗 car & fuel · 👮 police & barangay · 🏢 office & work · 🐕 vet & pets · 📱 online & apps · ⛺ camping · 🏖️ beach & island) · **154 SAMPLE / 2,846 PRO** · top 🚨 `tel:` bar 911 · 143 · 8888 · 9:16 emergency wallpaper · Klook card · lazy `data-survival-pack2.js` (+760) + `data-survival-ext2.js` (+1,000) + `data-survival-ext3.js` (+1,000) |
 | 6 | 🌍 Tagalog vs Taglish · Cebuano/Bisaya · Ilocano · Hiligaynon | 400 | Taglish 100 · Bisaya 100 · Ilocano 100 · Ilonggo 100 · eager `data-regional-2.js` (+300) |
@@ -20,12 +20,12 @@ Real Tagalog one pop at a time — a mobile-first, zero-build static web app for
 | 9 | 🎮 Survival Quiz | 5 levels × 8 Q | vocabulary → café & shopping → travel & hotel → regional Tagalog → textbook vs real |
 
 Plus: 🔥 Daily 3-Min Quest + flame calendar (weekly freeze) · 🔁 Review Notebook (SRS 1·3·7·14 days) ·
-🎧 Handsfree listening · 🔍 Global search (**16,070** items) · 🎙️ Pro mic voice search · cream `#FBF5EA` light-only theme.
+🎧 Handsfree listening · 🔍 Global search (**16,120** items) · 🎙️ Pro mic voice search · cream `#FBF5EA` light-only theme.
 
 ## Files
 
 - `index.html`, `styles.css`, `app.js` — UI + logic (vanilla JS, no CDN, Web Speech API only, TTS `fil-PH` voice priority + native MP3 on the Sounds tab + free-sample MP3 map `SAMPLE_AUDIO_MAP` for the first SAMPLE card of every tab)
-- `data-pron.js` (45) · `data-vibe.js` (50) · `data-rizz.js` (100 = base 30 + +70 new 2026-12-30)
+- `data-pron.js` (45) · `data-vibe.js` (50) · `data-vibe-2.js` (+50 → 100 · 10 new categories · 2026-12-30) · `data-rizz.js` (100 = base 30 + +70 new 2026-12-30)
 - `data-vocab.js` (500 core + 13 categories) + `data-vocab-2.js … data-vocab-6.js` (2,500) + `data-vocab-pack2.js` (1,000) + `data-vocab-ext1k.js` (1,000) + `data-vocab-ext2.js` (1,000 · 10 themed packs × 100) + `data-vocab-ext3.js` (1,000 · 10 everyday packs × 100) = **7,000**
 - `data-patterns.js` (300) + `data-patterns-ext.js` (3,700) + `data-patterns-ext2.js` (1,000 · 🏠 Daily life) = **5,000**
 - `data-survival.js` (240) + `data-survival-pack2.js` (760) + `data-survival-ext2.js` (1,000 · 10 situations × 100) + `data-survival-ext3.js` (1,000 · 10 situations × 100) = **3,000**
@@ -34,13 +34,14 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar (weekly freeze) · 🔁 Review Not
 - `data-connectors-100.js` (100) + `data-connectors-pack2.js` (100) = **200**
 - `audio/pron/*.mp3` — 135 native pronunciation clips (45 sounds × head + ex1 + ex2)
 - `audio/sample/*.mp3` — **367 native free-sample MP3s** (Sulafat · 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms trim · 3.5 MB): Survival 29 situations (base 9 × 6 · ext2 10 × 5 · ext3 10 × 3–5 = 100 clips · sv-airport-03 … sv-beach-03) · Vocab 23 categories × (word + example) · Patterns 30 SAMPLE patterns × 2 examples + first 26 PRO beginner patterns (pt-b-11 … 36 × 2 = 52 clips) · Vibe first 4 sets × 3 temperatures · Rizz all 6 · Regional 4 regions × 2 × (Tagalog + regional) · Textbook first 4 × (textbook + real) · Glue Words all 15 × (word + example) — mapped by exact Tagalog text in `app.js` `SAMPLE_AUDIO_MAP` (367 keys → 367 clips). Mapped text always plays `<audio>` first at 1.0x / 0.8x (playbackRate, also 0.75x) and 🔁 3x loop; unmapped text falls back to the existing `fil-PH` voice-first TTS.
-- ☁️ **Backblaze B2 PRO MP3s (3,570 clips, 2026-12-30 · 1호기 500 + 2호기 1,000 + 3호기 1,000 + 4호기 1,000 + 5호기 70 Rizz)** — bucket `malpop-audio` (Public · us-west-004 · CORS + Range) → `https://f004.backblazeb2.com/file/malpop-audio/tagalog/audio/b2/<id>.mp3` · **NOT stored in this repo** (GitHub Pages stays light) · voice `fil-PH-BlessicaNeural` (edge-tts · 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms trim)
+- ☁️ **Backblaze B2 PRO MP3s (3,720 clips, 2026-12-30 · 1호기 500 + 2호기 1,000 + 3호기 1,000 + 4호기 1,000 + 5호기 70 Rizz + 6호기 150 Vibe)** — bucket `malpop-audio` (Public · us-west-004 · CORS + Range) → `https://f004.backblazeb2.com/file/malpop-audio/tagalog/audio/b2/<id>.mp3` · **NOT stored in this repo** (GitHub Pages stays light) · voice `fil-PH-BlessicaNeural` (edge-tts · 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms trim)
   - **1호기 500**: Survival 188 (all PRO of the 9 base situations `sv-airport-07` … `sv-emergency-20` + `sv-airport-031`·`032`) + Patterns 312 (156 patterns × 2 examples: `pt-b-37…100` · `pt-t-11…100` · `pt-p-11…16`)
   - **2호기 1,000**: Survival 508 (`data-survival-pack2.js` PRO continuation `sv-airport-033` … `sv-cafe-110` — airport 83 · immigration 85 · hotel 85 · restaurant 85 · taxi 85 · cafe 85) + Patterns 492 (246 patterns × both examples: `pt-p-17…100` excl. `pt-p-88` = 83 polite + `pt-b-101…263` = 163 beginner) · ASR sample 150/150 ≥ 0.75 (median 0.979 · min 0.784)
   - **3호기 1,000**: Survival 438 (`data-survival-pack2.js` remainder `sv-shopping-031` … `sv-emergency-100` = 249 — shopping 84 · hospital 85 · emergency 80, completes pack2 — + `data-survival-ext2.js` PRO `sv-nightlife-06` … `sv-post-100` = 189 — nightlife 95 · post 94) + Patterns 562 (281 patterns × both examples: `pt-b-264` … `pt-b-544` — beginner) · ASR sample 150/150 ≥ 0.75 (median 1.000 · min 0.750)
   - **4호기 1,000**: Survival 760 (`data-survival-ext2.js` remainder `sv-rent-06` … `sv-wedding-100` = 759 — rent 95 · salon 95 · boats 94 (`sv-boat-33` skipped, text already mapped) · church 95 · delivery 95 · accident 95 · paperwork 95 · wedding 95, completes ext2 PRO — + `data-survival-ext3.js` PRO `sv-bank-06` = 1, bank begins) + Patterns 240 (120 patterns × both examples: `pt-b-545` … `pt-b-664` — beginner) · ASR sample 150/150 ≥ 0.75 (median 0.981 · min 0.789 · `sv-rent-33` retake spelled `si-si-ti-vi`)
   - **5호기 70**: 💘 Rizz +70 (`rz-cute-11` … `rz-classy-33` — 100-line Rizz expansion · 34 cute · 33 smooth · 33 classy · all PRO) · ASR sample 90/90 ≥ 0.75 (median 1.000 · min 0.902)
-  - mapped by exact Tagalog text in `app.js` `B2_AUDIO_MAP` (3,570 keys) and mirrored in `audio/b2_map.json`. Playback order: **repo-local `audio/sample/<id>.mp3` (`SAMPLE_AUDIO_MAP` · 367) first → B2 stream (`B2_AUDIO_MAP` · 3,570) → smart `fil-PH` TTS**.
+  - **6호기 150**: 🌡️ Vibe +150 (`vb-family-01-cas` … `vb-online-05-for` — `data-vibe-2.js` 10 new categories × 5 sets × casual/polite/formal · 10 SAMPLE / 40 PRO sets · fil-PH-BlessicaNeural · 24 kHz mono 48 kbps · loudnorm −16 LUFS) · ASR 150/150 ≥ 0.75 (median 0.974 · min 0.758)
+  - mapped by exact Tagalog text in `app.js` `B2_AUDIO_MAP` (3,720 keys) and mirrored in `audio/b2_map.json`. Playback order: **repo-local `audio/sample/<id>.mp3` (`SAMPLE_AUDIO_MAP` · 367) first → B2 stream (`B2_AUDIO_MAP` · 3,720) → smart `fil-PH` TTS**.
 - `assets/` — 3D Philippine-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630 · v2.1 · 16,000)
 - `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` (`com.onvia.malpoptagalog`) · `CNAME` (`tl.malpop.com`) · `robots.txt` · `sitemap.xml`
 - `qa/verify_16000.py` — local QA (Playwright 1280×900 + 390×844) · `qa/verify_live_16000.py` — live QA on https://tl.malpop.com/
@@ -66,9 +67,12 @@ python3 qa/verify_b2pro3500.py --http  # + 3 anchor HEAD + CORS preflight (Class
 python3 qa/verify_b2pro3500.py --play  # LOCAL + real <audio> B2 playback
 python3 qa/verify_b2pro3500.py --live --play --http   # full LIVE QA on https://tl.malpop.com/ (app.js?v=20261230b2pro3500 — archived wave 4)
 python3 qa/verify_rizz100.py           # 💘 Rizz 100 + home CTA + B2 +70 Rizz QA (local, B2 URLs aborted → 0 Class B)
-python3 qa/verify_rizz100.py --b2      # + S3 ListObjectsV2 (Class C) 3,570 objects
+python3 qa/verify_rizz100.py --b2      # + S3 ListObjectsV2 (Class C) 3,720 objects
 python3 qa/verify_rizz100.py --play    # + real <audio> B2 playback (rz-cute-11 1.0x / 0.8x)
 python3 qa/verify_rizz100.py --live --play --b2   # LIVE QA on https://tl.malpop.com/ (app.js?v=20261230rizz100)
+python3 qa/verify_vibe100.py           # 🌡️ Vibe 100 sets + 20 categories + B2 +150 Vibe QA (local, B2 URLs aborted)
+python3 qa/verify_vibe100.py --play    # + real <audio> B2 playback (vb-family-02 1.0x / 0.8x)
+python3 qa/verify_vibe100.py --live --play --b2   # LIVE QA on https://tl.malpop.com/ (app.js?v=20261230vibe100 · 3,720 objects)
 ```
 
 Deploy target: GitHub Pages + custom domain `tl.malpop.com` (CNAME included).
