@@ -23,7 +23,8 @@ Usage:
   python3 qa/verify_b2pro1500.py              # LOCAL repo + B2 list (Class C) + UI without audio
   python3 qa/verify_b2pro1500.py --http       # + 4 anchor HEAD + CORS preflight (Class B)
   python3 qa/verify_b2pro1500.py --play       # LOCAL + real <audio> B2 playback
-  python3 qa/verify_b2pro1500.py --live --play  # against https://tl.malpop.com/ (full LIVE playback QA)
+  python3 qa/verify_b2pro1500.py --live       # LIVE UI without audio (no B2 Class B)
+  python3 qa/verify_b2pro1500.py --live --play --http   # full LIVE playback QA on https://tl.malpop.com/
 """
 import argparse, functools, http.server, json, os, re, socketserver, sys, threading, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -133,7 +134,7 @@ def main():
     ap.add_argument('--report', default=os.path.join(HERE, 'out', 'report_b2pro1500.txt'))
     a = ap.parse_args()
     live = a.live
-    play = a.play or live
+    play = a.play
     tag = 'LIVE' if live else 'LOCAL'
 
     # ── A. repo-side ─────────────────────────────────────────────
