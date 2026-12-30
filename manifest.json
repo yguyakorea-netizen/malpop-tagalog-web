@@ -1,7 +1,7 @@
 {
   "name": "MalPop Tagalog — Real Tagalog: Sounds, Vocab, Vibe, Patterns & Survival",
   "short_name": "MalPop Tagalog",
-  "description": "Learn real Tagalog one pop at a time: pronunciation, stress & ng/po (45), 6,000 essential words (23 categories: 10 classic topics, 3,173 nouns, 800 adjectives, 77 adverbs + 10 new themed packs × 100), 4,000 Core Patterns, 50 Vibe Slider trios, 30 Rizz lines, 2,000 Travel Survival phrases (19 situations), 400 Tagalog vs Taglish · Cebuano/Bisaya · Ilocano · Hiligaynon comparisons, 275 Textbook vs Real cards, 200 Glue Words, 🎙️ mic voice search, 🎧 handsfree loop, SRS Review Notebook, 5-level Survival Quiz, daily quest and global search (13,000 items) — for English · 한국어 · 日本語 · 中文 · Español · Tiếng Việt · ไทย · Français · Deutsch · Português learners.",
+  "description": "Learn real Tagalog one pop at a time: pronunciation, stress & ng/po (45), 7,000 essential words (33 categories: 10 classic topics, 3,173 nouns, 800 adjectives, 77 adverbs + 10 themed packs × 100 + 10 everyday packs × 100), 5,000 Core Patterns, 50 Vibe Slider trios, 30 Rizz lines, 3,000 Travel Survival phrases, Tagalog vs Taglish · Bisaya · Ilocano · Hiligaynon comparisons, Textbook vs Real, Glue Words, handsfree listening, global search over 16,000 items — English, 한국어, 日本語, 中文, Español, Tiếng Việt, ไทย, Français, Deutsch, Português. Offline-friendly PWA · zero external requests.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
