@@ -5,7 +5,7 @@
 Polls until GitHub Pages serves v2.1 (16,000), then verifies over the real network:
   • 16,000-item global search index · tab counts 45 / 7,000 / 50 / 5,000 / 3,000 / 400 / 275 / 200
   • lazy packs reachable (data-vocab-ext3.js · data-survival-ext3.js · data-patterns-ext2.js · data-vocab-ext2.js · data-survival-ext2.js · data-patterns-ext.js …)
-  • native MP3 reachable (audio/pron/pr-vowels-01.mp3 · audio/sample/*.mp3 167) + smart fil-PH voice intact
+  • native MP3 reachable (audio/pron/pr-vowels-01.mp3 · audio/sample/*.mp3 367) + smart fil-PH voice intact
   • PC 1280×900 + mobile 390×844: console errors 0 · page errors 0 · failed requests 0 · broken images 0 · overflow 0
   • Search modal total shows 16,000 · new words/phrases searchable · ja screen shows Japanese meaning + example translation (no English)
   • Evidence screenshot → downloads/malpop-tl-16k-live-2026-12-30.png (PC top, 1280×900)
@@ -147,8 +147,8 @@ def main():
             return { keys: Object.keys(M.sampleAudioMap || {}).length, mapOk: M.sampleAudioFor('Nasaan po ang check-in counter?') === 'audio/sample/sv-airport-01.mp3',
                      filPH: sc('fil-PH', 'Filipino'), tlPH: sc('tl-PH', 'Tagalog'), fil: sc('fil', 'Filipino'), tl: sc('tl', 'Tagalog'), en: sc('en-US', 'English (United States)') };
         }""")
-        check('LIVE PC: FREE-SAMPLE MP3 167 map intact + audio/sample/gw-001-ex.mp3 200 · smart fil-PH voice (fil-PH > tl-PH > fil > tl · en rejected)',
-              ok_s_live and voice['keys'] == 167 and voice['mapOk'] and voice['filPH'] > voice['tlPH'] > voice['fil'] > voice['tl'] and voice['en'] < 0, (s_live, voice))
+        check('LIVE PC: FREE-SAMPLE MP3 367 map intact + audio/sample/gw-001-ex.mp3 200 · smart fil-PH voice (fil-PH > tl-PH > fil > tl · en rejected)',
+              ok_s_live and voice['keys'] == 367 and voice['mapOk'] and voice['filPH'] > voice['tlPH'] > voice['fil'] > voice['tl'] and voice['en'] < 0, (s_live, voice))
 
         # ja screen over live
         pg.click('#langJa'); pg.wait_for_timeout(400)

@@ -5,7 +5,7 @@
 16,000-item club: Vocab 7,000 · Patterns 5,000 · Survival 3,000 · Regional 400 · Textbook vs Real 275 · Glue Words 200
 · Sounds 45 · Vibe 50 · Rizz 30 → global search index exactly 16,000 (0 duplicates · 0 empty · 10-language meanings &
 example translations · ja/ko/zh/th script check) · lazy chunks (data-vocab-ext3.js · data-survival-ext3.js · data-patterns-ext2.js never on first
-paint) · native MP3 302 clips (135 pronunciation + 167 sample) reachable · smart fil-PH voice · console errors 0 · broken images 0 · overflow 0.
+paint) · native MP3 502 clips (135 pronunciation + 367 sample) reachable · smart fil-PH voice · console errors 0 · broken images 0 · overflow 0.
 
 Usage: python3 qa/verify_16000.py [--report qa/out/report_16000.txt]
 """
@@ -371,7 +371,7 @@ def main():
         bad_audio = {k: v for k, v in audio_codes.items() if v != 200}
         check('Pronunciation MP3: all %d clips (45 sounds × head/ex1/ex2) return 200' % len(audio_files), len(audio_files) == 135 and not bad_audio, bad_audio)
 
-        # ── preserved free-sample MP3 167 + pron 135 = 302 clips · smart fil-PH voice · 0 misspellings ──
+        # ── free-sample MP3 367 (+200 core 2026-12-30) + pron 135 = 502 clips · smart fil-PH voice · 0 misspellings ──
         import glob
         pron_files = sorted(os.path.basename(x) for x in glob.glob(os.path.join(ROOT, 'audio', 'pron', '*.mp3')))
         sample_files = sorted(os.path.basename(x) for x in glob.glob(os.path.join(ROOT, 'audio', 'sample', '*.mp3')))
@@ -383,9 +383,9 @@ def main():
             except Exception as e:  # noqa: BLE001
                 sample_codes[f] = str(e)[:40]
         bad_sample = {k: v for k, v in sample_codes.items() if v != 200}
-        check('Free-sample MP3: 167 clips in audio/sample return 200 · pron 135 + sample 167 = 302 preserved', len(pron_files) == 135 and len(sample_files) == 167 and not bad_sample and (len(pron_files) + len(sample_files)) == 302, (len(pron_files), len(sample_files), list(bad_sample.items())[:3]))
+        check('Free-sample MP3: 367 clips in audio/sample return 200 · pron 135 + sample 367 = 502 preserved', len(pron_files) == 135 and len(sample_files) == 367 and not bad_sample and (len(pron_files) + len(sample_files)) == 502, (len(pron_files), len(sample_files), list(bad_sample.items())[:3]))
         mp3map = page.evaluate("""() => { const M = window.MalPopTL.sampleAudioMap || {}; return { keys: Object.keys(M).length, first: window.MalPopTL.sampleAudioFor('Nasaan po ang check-in counter?') || '', n: (window.MalPopTL.pronData().items || []).length }; }""")
-        check('SAMPLE_AUDIO_MAP intact (167 keys) · sampleAudioFor returns audio/sample/<id>.mp3 for a mapped line · pron 45', mp3map['keys'] == 167 and mp3map['first'] == 'audio/sample/sv-airport-01.mp3' and mp3map['n'] == 45, mp3map)
+        check('SAMPLE_AUDIO_MAP intact (367 keys) · sampleAudioFor returns audio/sample/<id>.mp3 for a mapped line · pron 45', mp3map['keys'] == 367 and mp3map['first'] == 'audio/sample/sv-airport-01.mp3' and mp3map['n'] == 45, mp3map)
         voice = page.evaluate("""() => {
             const M = window.MalPopTL;
             const mk = (lang, name) => ({ lang: lang, name: name, localService: true, default: false });
