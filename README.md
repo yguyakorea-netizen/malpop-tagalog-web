@@ -3,7 +3,7 @@
 Real Tagalog one pop at a time — a mobile-first, zero-build static web app for **10 learner UI languages**
 (`en · ko · ja · zh · es · vi · th · fr · de · pt`).
 
-> Status: **v2.1 — 🏆 16,000-item global search** (Vocab 7,000 · Patterns 5,000 · Survival 3,000 · 2026-12-30) · 🔊 native MP3 **3,002 clips** (135 pronunciation + 367 repo-local free-sample + **2,500 PRO on Backblaze B2**) · https://tl.malpop.com/ · GitHub Pages (`main`, `/` root)
+> Status: **v2.1 — 🏆 16,000-item global search** (Vocab 7,000 · Patterns 5,000 · Survival 3,000 · 2026-12-30) · 🔊 native MP3 **4,002 clips** (135 pronunciation + 367 repo-local free-sample + **3,500 PRO on Backblaze B2**) · https://tl.malpop.com/ · GitHub Pages (`main`, `/` root)
 
 ## Tabs (9) — 16,000 search-index items
 
@@ -34,11 +34,12 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar (weekly freeze) · 🔁 Review Not
 - `data-connectors-100.js` (100) + `data-connectors-pack2.js` (100) = **200**
 - `audio/pron/*.mp3` — 135 native pronunciation clips (45 sounds × head + ex1 + ex2)
 - `audio/sample/*.mp3` — **367 native free-sample MP3s** (Sulafat · 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms trim · 3.5 MB): Survival 29 situations (base 9 × 6 · ext2 10 × 5 · ext3 10 × 3–5 = 100 clips · sv-airport-03 … sv-beach-03) · Vocab 23 categories × (word + example) · Patterns 30 SAMPLE patterns × 2 examples + first 26 PRO beginner patterns (pt-b-11 … 36 × 2 = 52 clips) · Vibe first 4 sets × 3 temperatures · Rizz all 6 · Regional 4 regions × 2 × (Tagalog + regional) · Textbook first 4 × (textbook + real) · Glue Words all 15 × (word + example) — mapped by exact Tagalog text in `app.js` `SAMPLE_AUDIO_MAP` (367 keys → 367 clips). Mapped text always plays `<audio>` first at 1.0x / 0.8x (playbackRate, also 0.75x) and 🔁 3x loop; unmapped text falls back to the existing `fil-PH` voice-first TTS.
-- ☁️ **Backblaze B2 PRO MP3s (2,500 clips, 2026-12-30 · 1호기 500 + 2호기 1,000 + 3호기 1,000)** — bucket `malpop-audio` (Public · us-west-004 · CORS + Range) → `https://f004.backblazeb2.com/file/malpop-audio/tagalog/audio/b2/<id>.mp3` · **NOT stored in this repo** (GitHub Pages stays light) · voice `fil-PH-BlessicaNeural` (edge-tts · 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms trim)
+- ☁️ **Backblaze B2 PRO MP3s (3,500 clips, 2026-12-30 · 1호기 500 + 2호기 1,000 + 3호기 1,000 + 4호기 1,000)** — bucket `malpop-audio` (Public · us-west-004 · CORS + Range) → `https://f004.backblazeb2.com/file/malpop-audio/tagalog/audio/b2/<id>.mp3` · **NOT stored in this repo** (GitHub Pages stays light) · voice `fil-PH-BlessicaNeural` (edge-tts · 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms trim)
   - **1호기 500**: Survival 188 (all PRO of the 9 base situations `sv-airport-07` … `sv-emergency-20` + `sv-airport-031`·`032`) + Patterns 312 (156 patterns × 2 examples: `pt-b-37…100` · `pt-t-11…100` · `pt-p-11…16`)
   - **2호기 1,000**: Survival 508 (`data-survival-pack2.js` PRO continuation `sv-airport-033` … `sv-cafe-110` — airport 83 · immigration 85 · hotel 85 · restaurant 85 · taxi 85 · cafe 85) + Patterns 492 (246 patterns × both examples: `pt-p-17…100` excl. `pt-p-88` = 83 polite + `pt-b-101…263` = 163 beginner) · ASR sample 150/150 ≥ 0.75 (median 0.979 · min 0.784)
   - **3호기 1,000**: Survival 438 (`data-survival-pack2.js` remainder `sv-shopping-031` … `sv-emergency-100` = 249 — shopping 84 · hospital 85 · emergency 80, completes pack2 — + `data-survival-ext2.js` PRO `sv-nightlife-06` … `sv-post-100` = 189 — nightlife 95 · post 94) + Patterns 562 (281 patterns × both examples: `pt-b-264` … `pt-b-544` — beginner) · ASR sample 150/150 ≥ 0.75 (median 1.000 · min 0.750)
-  - mapped by exact Tagalog text in `app.js` `B2_AUDIO_MAP` (2,500 keys) and mirrored in `audio/b2_map.json`. Playback order: **repo-local `audio/sample/<id>.mp3` (`SAMPLE_AUDIO_MAP` · 367) first → B2 stream (`B2_AUDIO_MAP` · 2,500) → smart `fil-PH` TTS**.
+  - **4호기 1,000**: Survival 760 (`data-survival-ext2.js` remainder `sv-rent-06` … `sv-wedding-100` = 759 — rent 95 · salon 95 · boats 94 (`sv-boat-33` skipped, text already mapped) · church 95 · delivery 95 · accident 95 · paperwork 95 · wedding 95, completes ext2 PRO — + `data-survival-ext3.js` PRO `sv-bank-06` = 1, bank begins) + Patterns 240 (120 patterns × both examples: `pt-b-545` … `pt-b-664` — beginner) · ASR sample 150/150 ≥ 0.75 (median 0.981 · min 0.789 · `sv-rent-33` retake spelled `si-si-ti-vi`)
+  - mapped by exact Tagalog text in `app.js` `B2_AUDIO_MAP` (3,500 keys) and mirrored in `audio/b2_map.json`. Playback order: **repo-local `audio/sample/<id>.mp3` (`SAMPLE_AUDIO_MAP` · 367) first → B2 stream (`B2_AUDIO_MAP` · 3,500) → smart `fil-PH` TTS**.
 - `assets/` — 3D Philippine-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630 · v2.1 · 16,000)
 - `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` (`com.onvia.malpoptagalog`) · `CNAME` (`tl.malpop.com`) · `robots.txt` · `sitemap.xml`
 - `qa/verify_16000.py` — local QA (Playwright 1280×900 + 390×844) · `qa/verify_live_16000.py` — live QA on https://tl.malpop.com/
@@ -59,6 +60,10 @@ python3 qa/verify_b2pro2500.py         # ☁️ 3호기 QA — B2_AUDIO_MAP 2,50
 python3 qa/verify_b2pro2500.py --http  # + 3 anchor HEAD + CORS preflight (Class B)
 python3 qa/verify_b2pro2500.py --play  # LOCAL + real <audio> B2 playback
 python3 qa/verify_b2pro2500.py --live --play --http   # full LIVE QA on https://tl.malpop.com/ (app.js?v=20261230b2pro2500)
+python3 qa/verify_b2pro3500.py         # ☁️ 4호기 QA — B2_AUDIO_MAP 3,500 (repo + S3 ListObjectsV2 Class C + UI, no per-file HEAD)
+python3 qa/verify_b2pro3500.py --http  # + 3 anchor HEAD + CORS preflight (Class B)
+python3 qa/verify_b2pro3500.py --play  # LOCAL + real <audio> B2 playback
+python3 qa/verify_b2pro3500.py --live --play --http   # full LIVE QA on https://tl.malpop.com/ (app.js?v=20261230b2pro3500)
 ```
 
 Deploy target: GitHub Pages + custom domain `tl.malpop.com` (CNAME included).
