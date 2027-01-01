@@ -20130,15 +20130,15 @@
      WHY headline → tap ✈️ / 💕 / 💼 → one real line plays from an existing native MP3
      (repo-local audio/sample + Backblaze B2 · no new audio is generated). */
   var WHY_SCENES = {
-    travel: { text: "Nasaan po ang check-in counter?", meaning: {
+    travel: { text: "Nasaan po ang check-in counter?", roman: "na-sa-AN po ang CHEK-in KOWN-ter?", phon: { ko: "나사안 포 앙 체크인 카운터?", ja: "ナサアン ポ アン チェックイン カウンター？" }, meaning: {
       en: "Where is the check-in counter?", ko: "체크인 카운터가 어디예요?", ja: "チェックインカウンターはどこですか？", zh: "值机柜台在哪里？",
       es: "¿Dónde está el mostrador de facturación?", vi: "Quầy làm thủ tục ở đâu?", th: "เคาน์เตอร์เช็กอินอยู่ที่ไหน",
       fr: "Où se trouve le comptoir d'enregistrement ?", de: "Wo ist der Check-in-Schalter?", pt: "Onde fica o balcão de check-in?" } },
-    love: { text: "Ang ganda ng ngiti mo, nakakasaya ng araw ko.", meaning: {
+    love: { text: "Ang ganda ng ngiti mo, nakakasaya ng araw ko.", roman: "ang gan-DAH nang ngi-TI mo, na-ka-ka-sa-YA nang A-raw ko.", phon: { ko: "앙 간다 낭 응이티 모, 나카카사야 낭 아라우 코.", ja: "アン ガンダ ナン ンギティ モ、ナカカサヤ ナン アラウ コ。" }, meaning: {
       en: "Your smile is beautiful — it makes my day.", ko: "네 미소가 참 곱다 — 덕분에 오늘 하루가 좋아.", ja: "笑顔がとても素敵で、一日が明るくなる。", zh: "你的笑容很美——让我的这一天都亮了起来。",
       es: "Tu sonrisa es preciosa — me alegra el día.", vi: "Nụ cười của bạn thật đẹp — làm ngày của tôi vui hẳn.", th: "รอยยิ้มของคุณสวยมาก — ทำให้วันนี้ของฉันสดใส",
       fr: "Ton sourire est magnifique — il illumine ma journée.", de: "Dein Lächeln ist wunderschön — es macht meinen Tag.", pt: "Seu sorriso é lindo — alegra o meu dia." } },
-    work: { text: "Anong oras po nagsisimula ang trabaho?", meaning: {
+    work: { text: "Anong oras po nagsisimula ang trabaho?", roman: "A-nong O-ras po nag-si-si-MOO-lah ang tra-BA-ho?", phon: { ko: "아농 오라스 포 나그시시물라 앙 트라바호?", ja: "アノン オラス ポ ナグシシムラ アン トラバホ？" }, meaning: {
       en: "What time does work start?", ko: "일은 몇 시에 시작해요?", ja: "仕事は何時に始まりますか？", zh: "几点开始上班？",
       es: "¿A qué hora empieza el trabajo?", vi: "Mấy giờ thì bắt đầu làm việc?", th: "เริ่มงานกี่โมง",
       fr: "À quelle heure commence le travail ?", de: "Wann beginnt die Arbeit?", pt: "A que horas começa o trabalho?" } }
@@ -20155,6 +20155,28 @@
     if (!src) { try { src = b2AudioFor(text); } catch (e) {} }
     return src;
   }
+  /* 🈯 WHY pronunciation line — follows the UI language's own script:
+     ko UI → natural Hangul pronunciation · ja UI → natural Katakana pronunciation
+     · every other UI → clean Easy Phonetic roman line. */
+  function whyPhonFor(sc) {
+    if (!sc) return '';
+    if (state.lang === 'ko') return (sc.phon && sc.phon.ko) || sc.roman || '';
+    if (state.lang === 'ja') return (sc.phon && sc.phon.ja) || sc.roman || '';
+    return sc.roman || '';
+  }
+  function whyPhonLang(sc) {
+    if (state.lang === 'ko' && sc && sc.phon && sc.phon.ko) return 'ko';
+    if (state.lang === 'ja' && sc && sc.phon && sc.phon.ja) return 'ja';
+    return 'tl-Latn';
+  }
+  function whyPaintPhon(sc) {
+    var rom = $('#whyRoman');
+    if (!rom) return;
+    var txt = whyPhonFor(sc);
+    rom.textContent = txt;
+    rom.lang = whyPhonLang(sc);
+    rom.hidden = !txt;
+  }
   function whySyncLang() {
     var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
     if (p1) p1.setAttribute('aria-label', t('whyPlayAria'));
@@ -20163,6 +20185,7 @@
     var sc = WHY_SCENES[whySceneId];
     var mean = $('#whyMeaning');
     if (sc && mean) mean.textContent = sc.meaning[state.lang] || sc.meaning.ko || '';
+    if (sc) whyPaintPhon(sc);
   }
   function whyPaint() {
     var a = whyAudioEl();
@@ -20191,6 +20214,7 @@
     whyErred = false;
     var card = $('#whyCard'), say = $('#whySay'), mean = $('#whyMeaning');
     if (say) say.textContent = sc.text;
+    whyPaintPhon(sc);
     if (mean) mean.textContent = sc.meaning[state.lang] || sc.meaning.ko || '';
     if (card) card.hidden = false;
     $$('.why-chip').forEach(function (b) {
@@ -20337,6 +20361,7 @@
     whySelect: whySelect,
     whyPlay: whyPlay,
     whyStop: whyStop,
+    whyPhonFor: whyPhonFor,
     whyState: function () { var a = whyAudioEl(); return { scene: whySceneId, playing: !!(a && !a.paused && whyPlayingBtn), rate: a ? a.playbackRate : null, src: a ? a.currentSrc || a.src : '' }; },
     playSample: function (text, rate) {
       var u = sampleAudioFor(text);
