@@ -16,14 +16,14 @@ Checks
      · Patterns tab: 5,000 patterns × examples 10,000 all mapped (own id 9,986 + existing-text collision 14) — unchanged
      · Textbook tab: 275 cards × 2 lines = 550 lines — own id 526 + existing-text 8 = 534 · unmapped 16 (all 12 SAMPLE cards)
        · PRO unmapped 0 → Textbook PRO 100%
-     · audio/b2_map.json mirrors 15,937 keys (+ wave17 block · wave16 kept) · index.html app.js?v=20270101b2pro15937
+     · audio/b2_map.json mirrors 15,937 keys (+ wave17 block · wave16 kept) · index.html app.js?v=20270101onvia1
        · hermes.css/hermes.js · scroll-tabs.js · tab-polish.js · stamp.js/stamp.css · id="vipPass"
        · wave17 post-patch sha256 snapshot unchanged (680 files)
   B. Backblaze B2 via S3 ListObjectsV2 (Class C only — NO per-file HTTP HEAD loop):
      prefix tagalog/audio/b2/ = exactly 15,937 keys · every mapped id exists · object size == local out mp3
      (B2 17차 1,000 work-tl-b2-wave17/out · 16차 1,000 · 15차 1,000 · 14차 217 · 13차~5차 1,000 × 10 · 4호기~1호기 · Rizz 70 · Vibe 150).
      With --http (Class B · only when the daily cap is available): 3 anchor URLs HEAD → 200 audio/mpeg + CORS preflight.
-  C. Playwright (default, offline for B2): page loads app.js?v=20270101b2pro15937 · MalPopTL.b2AudioMap 15,937 keys
+  C. Playwright (default, offline for B2): page loads app.js?v=20270101onvia1 · MalPopTL.b2AudioMap 15,937 keys
      · sampleAudioFor(): local-first → 1호기…16차 → B2 17차 (Hindi po ba kayo ang may-ari ng bahay na ito? → voc-noun-061-ex ·
        kuha → voc-noun-062 · Kuha ba sa labas ang mga larawang ito? → voc-noun-062-ex · palagay → voc-noun-063 ·
        katungkulan → voc-noun-561 …) → next cursor 「Ito ang katungkulan na hinahanap ko.」 null → null
@@ -51,7 +51,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LIVE = 'https://tl.malpop.com/'
-VER = 'app.js?v=20270101b2pro15937'
+VER = 'app.js?v=20270101onvia1'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/tagalog/'
 B2_DIR = 'audio/b2/'
 BUCKET = 'malpop-audio'
@@ -659,7 +659,7 @@ def main():
     priv = os.path.exists(os.path.join(ROOT, 'privacy.html'))
     check('repo: index.html loads ' + VER + ' · hermes.css/hermes.js · scroll-tabs.js · styles.css?v=20261231ux2 · tab-polish.js?v=20261231ux · stamp.js/stamp.css · id="vipPass" · privacy.html intact',
           ('<script src="%s"></script>' % VER) in idx and 'styles.css?v=20261231ux2' in idx and 'tab-polish.js?v=20261231ux' in idx and 'id="vipPass"' in idx and priv
-          and 'stamp.css?v=20261231c' in idx and 'stamp.js?v=20261231c' in idx and 'hermes.css?v=20261231hermes1' in idx and 'hermes.js?v=20261231hermes1' in idx
+          and 'stamp.css?v=20261231c' in idx and 'stamp.js?v=20270101onvia1' in idx and 'hermes.css?v=20261231hermes1' in idx and 'hermes.js?v=20261231hermes1' in idx
           and 'scroll-tabs.js?v=20261231a' in idx and 'tab-polish.js?v=20261231ux' in idx
           and all(os.path.exists(os.path.join(ROOT, f)) for f in ('stamp.js', 'stamp.css', 'hermes.js', 'hermes.css', 'scroll-tabs.js', 'tab-polish.js')), '')
     snap = '/workspace/work-tl-b2-wave17/legacy_sha256_after.txt'

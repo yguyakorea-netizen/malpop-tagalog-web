@@ -137,7 +137,7 @@ python3 qa/verify_b2pro14937.py --live --play --http   # full LIVE QA on https:/
 python3 qa/verify_b2pro15937.py         # ☁️ B2 17차 (+1,000 · 19호기 · Vocab 1,000 · 타갈로그어 16K 완주) QA — B2_AUDIO_MAP 15,937 (repo + S3 ListObjectsV2 Class C + UI + hermes MORE regression, no per-file HEAD)
 python3 qa/verify_b2pro15937.py --http  # + 3 anchor HEAD + CORS preflight (Class B)
 python3 qa/verify_b2pro15937.py --play  # LOCAL + real <audio> B2 playback
-python3 qa/verify_b2pro15937.py --live --play --http   # full LIVE QA on https://tl.malpop.com/ (app.js?v=20270101b2pro15937)
+python3 qa/verify_b2pro15937.py --live --play --http   # full LIVE QA on https://tl.malpop.com/ (app.js?v=20270101onvia1)
 ```
 
 Deploy target: GitHub Pages + custom domain `tl.malpop.com` (CNAME included).
