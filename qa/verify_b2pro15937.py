@@ -117,7 +117,7 @@ def load_playwright():
 
 
 def local_size(fid):
-    for d in (OUT_W16, OUT_W15, OUT_W14, OUT_W13, OUT_W12, OUT_W11, OUT_W10, OUT_W9, OUT_W8, OUT_W7, OUT_W6, OUT_W5, OUT_W4, OUT_W3, OUT_NEW, OUT_OLD, OUT_RIZZ, OUT_VIBE):
+    for d in (OUT_W17, OUT_W16, OUT_W15, OUT_W14, OUT_W13, OUT_W12, OUT_W11, OUT_W10, OUT_W9, OUT_W8, OUT_W7, OUT_W6, OUT_W5, OUT_W4, OUT_W3, OUT_NEW, OUT_OLD, OUT_RIZZ, OUT_VIBE):
         p = os.path.join(d, fid + '.mp3')
         if os.path.exists(p):
             return os.path.getsize(p)
