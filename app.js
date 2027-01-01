@@ -22,6 +22,24 @@
     "pt": {"wpText": "tl.malpop.com · v2.1", "langAria": "Idioma do aprendiz", "searchBtn": "Buscar", "searchAria": "Buscar em todas as abas", "streakOne": "🔥 Sequência de 1 dia", "streakMany": "🔥 Sequência de {n} dias", "heroTitle": "Fale tagalo de verdade,<br>um pop de cada vez.", "heroSub": "{pron} sons · {voc} vocabulário · {vb} vibe · {rz} rizz · {pat} padrões · {surv} sobrevivência · {rg} Tagalog vs Taglish · Bisaya · {tb} livro vs real · {gw} palavras de cola", "phonTitle": "Fonética fácil", "phonSample": "estilo «sa-LA-mat»", "phonAria": "Fonética fácil", "tabPron": "🔤 Sons ({pron})", "tabVocab": "📚 Vocab ({voc})", "tabVibe": "🌡️ Vibe ({vb})", "tabPatterns": "🧩 Padrões ({pat})", "tabSurvival": "🧳 Sobrevivência ({surv})", "tabRegional": "🌍 Tagalog vs Taglish · Bisaya ({rg})", "tabTextbook": "📚 Livro vs Real ({tb})", "tabQuiz": "🎮 Quiz · 5 NV", "tabAria": "Modos", "pronTitle": "Pronúncia, acento e ng/po — {pron} sons", "pronSub": "A · E · I · O · U · oclusão glotal (impit) · ng · malumay / malumi / mabilis / maragsa · po & opo — com 1.0x / 0.8x / 🔁 3x MP3 · TTS.", "pronAll": "Todos · {n}", "pronIpa": "AFI", "pronSay": "Diga assim", "pronTip": "Como fazer o som", "pronEx": "Frases de exemplo", "pronPick": "Toque num bloco de som para ouvir.", "pronFoot": "Dica: não tente dizer cada palavra perfeita — conecte as palavras como um nativo. Toque em qualquer bloco para ouvir a 1.0x ou 0.8x, ou repita 3 vezes.", "pronG": "Grupo de sons", "vocTitle": "Vocab — {voc} palavras essenciais", "vocSub": "33 categorias · 7.000 palavras de alta frequência ({voc}) — 10 tópicos clássicos, 3.173 substantivos, 800 adjetivos, 77 advérbios, 1.000 palavras em 10 pacotes temáticos (saúde, lei, campo, ferramentas, crianças, mídia, casamento, natureza, dinheiro, esportes) e 1.000 mais em 10 pacotes do dia a dia (roupas, cozinha, escola, animais, clima, música, festa, romance, caráter, fé). Toque em 🔊 para ouvir a palavra e depois o exemplo em 1,0x ou 0,8x. ⭐ salva para depois.", "vocSearch": "Pesquise Tagalog ou seu idioma…", "vocAll": "Todas · {n}", "vocSaved": "⭐ Salvas · {n}", "vocCount": "{n} palavras", "vocCountOne": "1 palavra", "vocExLabel": "EXEMPLO", "vocEmptySearch": "Nenhuma palavra corresponde. Tente outra.", "vocEmptySaved": "Ainda não há palavras salvas — toque ⭐ em qualquer palavra.", "vocEmptyCat": "Ainda não há palavras nesta categoria.", "metaHint": "{s} SAMPLE · {p} PRO · toque 🔊 para ouvir", "sample": "SAMPLE", "pro": "PRO", "tipTag": "DICA", "noteTag": "NOTA", "vibeTag": "VIBE", "listen": "Ouvir 1.0x", "slow": "Lento 0.8x", "survLock": "🔒 Desbloqueie com MalPop Pro", "survSavedOn": "Salvo na sua lista ⭐", "survSavedOff": "Removido dos salvos", "survMore": "Ver mais · {n} restantes", "starAria": "Salvar", "starAriaOn": "Remover dos salvos", "catAllDesc": "Todas as categorias numa lista — filtre por situação ou busque no seu idioma.", "catSavedDesc": "Seus itens ⭐ ficam neste aparelho (localStorage).", "vibeTitle": "Vibe Slider — {vb} trios de temperatura", "vibeSub": "Uma situação em três temperaturas: casual → educado → formal. Arraste o controle e ouça a diferença.", "vibeSegAria": "Seção Vibe", "vibeSegSlider": "🌡️ Controle · {vb}", "vibeSegRizz": "💘 Rizz · {rz}", "rizzCtaSub": "Elogios doces e sedutores — toque para abrir", "rizzCtaAria": "Abrir frases de Rizz", "vibeCount": "{n} situações", "vibeCountOne": "1 situação", "vibeEmpty": "Ainda não há situações nesta categoria.", "vibeLvCasual": "Nv 1 · Casual", "vibeLvPolite": "Nv 2 · Educado", "vibeLvFormal": "Nv 3 · Formal", "vibeLvCasualSub": "amigos · relaxado", "vibeLvPoliteSub": "educado · dia a dia", "vibeLvFormalSub": "formal · negócios", "vibeSliderAria": "Temperatura: casual, educado ou formal", "rizzTitle": "💘 Elogios e aberturas — {rz} frases", "rizzSub": "Elogios saudáveis e aberturas em 3 vibrações: fofo · suave · elegante. Cada cartão informa quando usá-lo.", "rizzAll": "Todas · {n}", "rizzSaved": "⭐ Salvas · {n}", "rizzCount": "{n} frases", "rizzCountOne": "1 frase", "rizzTip": "QUANDO USAR", "rizzEmpty": "Ainda não há frases nesta vibe.", "vibeLabBtn": "🌡️ Quiz do Vibe Lab", "patTitle": "Padrões essenciais — {pat} fórmulas", "patSub": "Iniciante {patB} · Viagem/Dia a dia {patT} · Educado/Negócios {patE} · Dia a dia {patD}. Troque as lacunas e fale — cada padrão tem dois exemplos prontos.", "patPillAll": "Todos · {n}", "patSearch": "Busque padrões ou exemplos…", "patCount": "{n} padrões", "patCountOne": "1 padrão", "patSlotTag": "LACUNA", "patNuanceTag": "NUANCE", "patAllDesc": "Todos os quatro níveis em uma lista — filtre por nível ou pesquise em tagalo ou no seu idioma.", "patEmptySearch": "Nenhum padrão corresponde. Tente outra palavra.", "survTitle": "Sobrevivência em viagem — {surv} frases", "survSub": "29 situações reais — aeroporto, imigração, hotel, restaurante, táxi, café, compras, hospital, emergência, vida noturna, correios, aluguel, salão, barcos, igreja, delivery, acidentes, documentos, casamentos, banco, escola e pais, academia, carro e combustível, polícia e barangay, escritório e trabalho, veterinário e pets, online e apps, acampamento, praia e ilha. Toque 🔊 para ouvir, 🐢 lento, ⭐ para salvar.", "survAll": "Todas · {n}", "survSaved": "⭐ Salvas · {n}", "survSearch": "Pesquise Tagalog ou seu idioma…", "survClear": "Limpar busca", "survCount": "{n} frases", "survCountOne": "1 frase", "survEmptySearch": "Nenhuma frase corresponde. Tente outra palavra.", "survEmptySaved": "Ainda não há frases salvas — toque ⭐ em qualquer frase.", "survEmptyCat": "Ainda não há frases nesta categoria.", "dialTitle": "Tagalog vs Taglish · Cebuano/Bisaya · Ilocano · Hiligaynon — {rg} comparações", "dialSub": "Pure Tagalog vs todos os dias Manila Taglish, Cebuano/Bisaya, Ilocano e Hiligaynon (Ilonggo). Mesmo significado, palavras diferentes – e sons.", "dialAll": "Todas · {n}", "dialMeaning": "O que significa", "dialEmpty": "Ainda não há comparações nesta região.", "dialUs": "tagalo", "textbookTitle": "Livro didático vs tagalo real — {tb} cartões", "textbookSub": "O que o livro ensina… e o que os nativos dizem de verdade. Só frases originais.", "textbookTextbook": "Livro", "textbookReal": "Vida real", "quizTitle": "Quiz de sobrevivência · 5 níveis", "quizSub": "Cinco níveis, 8 perguntas cada: vocabulário → café e compras → viagens e hotéis → tagalo regional → livro didático vs real. Feedback instantâneo e um cartão de resultados compartilhável.", "quizLvBadge": "NV {n}", "quizLv1Name": "Vocabulário", "quizLv2Name": "Café e compras", "quizLv3Name": "Viagem e hotéis", "quizLv4Name": "Tagalo regional", "quizLv5Name": "Livro vs Real", "quizLv1Desc": "8 perguntas · o que esta palavra significa?", "quizLv2Desc": "8 perguntas · pedir, pagar e comprar", "quizLv3Desc": "8 perguntas · aeroportos, hotéis e táxis", "quizLv4Desc": "8 perguntas · o que um morador diria?", "quizLv5Desc": "8 perguntas · o que um nativo diria de verdade?", "quizStart": "Começar", "quizBest": "Melhor {s}/{n}", "quizNoBest": "Ainda não jogou", "quizBack": "Voltar aos níveis", "quizQof": "{i} / {n}", "quizScore": "Pontos {s}", "quizPromptMeaning": "O que significa?", "quizPromptPhrase": "Qual frase você usa aqui?", "quizPromptWord": "Qual palavra significa “{m}”?", "quizPromptRegional": "Como alguém de {r} diria isso?", "quizPromptTextbook": "O que um nativo diria de verdade?", "quizCorrect": "Certo! 🎉", "quizWrong": "Quase — a resposta certa está destacada.", "quizNext": "Próxima →", "quizSeeResult": "Ver resultado →", "quizResultTitle": "Nível concluído!", "quizResultScore": "{s} / {n} certas", "quizResultPerfect": "Perfeito! Você fala como um local.", "quizResultGreat": "Ótimo – seu Tagalog está realmente crescendo.", "quizResultGood": "Bom trabalho — revise os cartões SAMPLE e tente de novo.", "quizResultTry": "Bom começo — explore a aba e volte mais forte.", "quizShare": "Compartilhar resultado", "quizShareCopied": "Copiado para a área de transferência!", "quizPlayAgain": "Jogar de novo", "quizNextLevel": "Próximo nível →", "quizAllLevels": "← Todos os níveis", "quizShareTitle": "MalPop Tagalog – Questionário de Sobrevivência", "quizShareLine": "{lv} {name}: {s}/{n}", "quizRankPerfect": "Pontuação perfeita", "quizRankGreat": "Quase perfeito", "quizRankGood": "Pronto para viajar", "quizRankLow": "Explorador iniciante", "proTitle": "MalPop Pro", "proSub": "Desbloqueie cada palavra, frase, padrão, cartão regional, cartão livro-vs-real, set de vibe e frase rizz PRO.", "priceMonthly": "Mensal", "priceMonthlySub": "Cancele quando quiser", "priceYearly": "Anual", "priceYearlySub": "Teste de 7 dias no lançamento · US$ 4,17/mês", "saveBadge": "ECONOMIZE 40%", "priceLifetime": "Vitalício de lançamento", "priceLifetimeSub": "Preço de lançamento · para sempre", "perMo": "/mês", "perYr": "/ano", "once": "uma vez", "proCta": "A Pro abre no lançamento no Google Play", "proFine": "Esta prévia web está aberta para navegar. A Pro é desbloqueada com o pagamento do Google Play quando o app for lançado.", "proNoteGeneric": "Os itens PRO são desbloqueados com o MalPop Pro no lançamento. Tudo marcado SAMPLE é seu para explorar agora.", "qaUnlock": "Prévia QA: desbloquear tudo neste aparelho", "qaLock": "Prévia QA: bloquear de novo", "proUnlockedToast": "Prévia Pro ligada — todo item PRO está desbloqueado.", "proLockedToast": "Prévia Pro desligada — limites SAMPLE restaurados.", "soonToast": "A Pro abre no lançamento — aproveite os itens SAMPLE por enquanto.", "close": "Fechar", "footTerms": "Termos: prévia educativa. Itens SAMPLE estão abertos; itens PRO são desbloqueados com o MalPop Pro. Todas as frases são conteúdo original, não copiadas de livros, programas ou editoras.", "footPrivacy": "Política de Privacidade", "footContact": "Contato", "footCopy": "© 2026 ONVIA Co., Ltd. · MalPop Tagalog v2.1", "ttsUnsupported": "A voz não está disponível neste navegador — leia o guia de pronúncia em voz alta.", "loop3": "🔁 3x", "loop3Aria": "Tocar 3 vezes: 1.0x, 0.8x, 1.0x", "loopStopAria": "Parar repetição", "gsearchTitle": "🔍 Buscar tudo", "gsearchPh": "Pesquise Tagalog ou seu idioma…", "gsearchHint": "{n} resultados em todas as abas", "gsearchEmpty": "Sem resultados — tente outra palavra.", "gsearchStart": "Digite uma palavra em tagalo ou no seu idioma para pesquisar todas as guias de uma vez.", "gsearchGo": "Abrir aba", "gsPron": "🔤 Sons", "gsVocab": "📚 Vocab", "gsVibe": "🌡️ Vibe", "gsRizz": "💘 Rizz", "gsPatterns": "🧩 Padrões", "gsSurvival": "🧳 Sobrevivência", "gsRegional": "🌍 Tagalog vs Taglish · Bisaya", "gsTextbook": "📚 Livro vs Real", "srcPron": "Sons", "srcVocab": "Vocab", "srcSurvival": "Sobrevivência", "srcPatterns": "Padrões", "srcVibe": "Vibe", "srcRizz": "Rizz", "srcRegional": "Tagalo x Regional", "srcTextbook": "Livro vs Real", "srcQuiz": "Quiz", "proNoteVocab": "As palavras PRO ({vocP} de {voc}) desbloqueiam com o MalPop Pro. {vocS} palavras SAMPLE estão abertas agora.", "proNoteVibe": "Os sets de vibe PRO ({vbP} de {vb}) desbloqueiam com o MalPop Pro. {vbS} sets SAMPLE — o primeiro de cada categoria — estão abertos agora.", "proNoteRizz": "Linhas PRO Rizz ({rzP} de {rz}) abertas com MalPop Pro. As linhas {rzS} SAMPLE (2 por grupo) estão abertas agora.", "proNotePatterns": "Os padrões PRO ({patP} de {pat}) desbloqueiam com o MalPop Pro. {patS} padrões SAMPLE estão abertos agora.", "proNoteSurvival": "As frases PRO ({survP} de {surv}) desbloqueiam com o MalPop Pro. {survS} frases SAMPLE — 5–6 por categoria — estão abertas agora.", "proNoteRegional": "Os cartões regionais PRO ({rgP} de {rg}) desbloqueiam com o MalPop Pro. {rgS} cartões SAMPLE — 6 por região — estão abertos agora.", "proNoteTextbook": "Os cartões livro-vs-real PRO ({tbP} de {tb}) desbloqueiam com o MalPop Pro. {tbS} cartões SAMPLE estão abertos agora.", "proF8t": "Vocab · Padrões · Sobrevivência · Regiões · Livro vs Real — cada cartão PRO", "proF8s": "Itens SAMPLE estão abertos agora", "emgTitle": "Números de emergência — toque para ligar", "emg911": "Linha de emergência nacional das Filipinas · Polícia · Bombeiros · Médico (911)", "emg999": "Reino Unido · Emergência (Polícia · Bombeiros · Ambulância)", "emg112": "Número de emergência 112 – Europa e muitos países", "emgNote": "Toque para ligar direto do celular. Se você estiver em perigo agora, ligue primeiro para o número de emergência local.", "ewTitle": "Papel de parede de emergência de viagem 9:16", "ewSub": "Tamanho de tela de bloqueio (1080×1920) com os números de emergência, suas alergias e o endereço do hotel — salvo em PNG.", "ewPeanut": "Sem amendoim", "ewPork": "Sem carne de porco", "ewShellfish": "Sem frutos do mar", "ewMild": "Pouco apimentado", "ewVeg": "Vegetariano", "ewPlacePh": "Hotel ou endereço (opcional)", "ewGen": "Criar papel de parede · salvar PNG", "ewPreviewAlt": "Prévia do papel de parede de emergência", "ewSavedToast": "Papel de parede de emergência PNG salvo.", "ewDownload": "Salvar PNG", "ewShare": "Compartilhar", "ewShareTitle": "Compartilhar papel de parede de emergência de viagem", "pronCount": "{n} sons", "pronCountOne": "1 som", "questAria": "Curso diário de 3 minutos", "questTitle": "🔥 Curso de 3 minutos de hoje", "questProgress": "{n} / 3 feitos", "questListen": "Ouvir 3×", "questSave": "Salvar ou revisar 1", "questQuiz": "Completar 1 quiz", "questDoneMsg": "🎉 Malpopi: curso de 3 minutos de hoje concluído! Até amanhã.", "questStreak": "🔥 Sequência de {n} dias", "questStreakZero": "🔥 Comece hoje", "questFreezeTitle": "Congelamento semanal da sequência — recarrega toda segunda-feira e é usado sozinho se você faltar um dia", "questWeekAria": "Calendário de chamas desta semana", "questDays": "S,T,Q,Q,S,S,D", "questToneBtn": "🌡️ Vibe Lab", "questSrsBtn": "🔁 Revisão", "questSrsDue": "Revisão de hoje: {n}", "questNoDue": "Nada para revisar", "srsKicker": "🔁 CADERNO DE REVISÃO · 1 · 3 · 7 · 14 DIAS", "srsTitle": "Vamos nos ver de novo", "srsSub": "Os cards que você errar ou salvar voltam no dia certo — 1, 3, 7 e 14 dias depois.", "srsEmptyTitle": "Nada para revisar ainda", "srsEmptyBody": "Toque em ＋ Revisão em qualquer card ou erre uma questão do quiz — aparece aqui automaticamente.", "srsDue": "Revisão de hoje: {n}", "srsTotal": "{n} no seu caderno", "srsProgress": "{i} / {n}", "srsShow": "Ver significado", "srsGood": "Lembrei ✓", "srsForgot": "Ainda não ✗", "srsNext": "Próxima revisão: em {n} dia(s)", "srsWrongNote": "Sem problema — nos vemos de novo amanhã.", "srsDoneTitle": "Revisão concluída!", "srsDoneBody": "{n} cards revisados hoje.", "srsClose": "Concluir", "srsMore": "Revisar mais", "srsLimit": "Hoje você já revisou {n} cards — com Pro é ilimitado.", "srsAdd": "＋ Revisão", "srsAdded": "✓ Revisão", "srsAddAria": "Adicionar ao caderno de revisão", "srsToast": "Adicionado ao caderno de revisão — primeira revisão em 1 dia.", "srsAlready": "Este card já está no caderno de revisão.", "srsStep": "Etapa {b}/4 · próxima em {d} dias", "srsFront": "Lembre o significado", "proNoteSrs": "Caderno de revisão: até 10 revisões por dia — com Pro é ilimitado.", "proF9t": "Caderno de revisão (1 · 3 · 7 · 14 dias) — ilimitado", "proF9s": "10 revisões por dia para testar · ilimitado com Pro", "tqLaunch": "🌡️ Quiz do Vibe Lab", "tqKicker": "🌡️ LAB DE TOM · QUIZ DE TEMPERATURA", "tqTitle": "Qual é a temperatura?", "tqSub": "Leia a situação, escolha o Tagalog certo – os erros vão direto para o seu Caderno de Revisão.", "tqQTemp": "Qual é a temperatura desta frase?", "tqQPick": "Escolha a linha Tagalog que se adapta a esta temperatura", "tqSituation": "Situação", "tqCorrect": "Certo!", "tqWrong": "Quase — a resposta certa está destacada.", "tqWhy": "👃 Ponto de nuance", "tqCompare": "As 3 temperaturas", "tqSaveSet": "⭐ Salvar este conjunto", "tqSavedSet": "✓ Salvo na Revisão", "tqNext": "Próxima →", "tqSeeResult": "Ver resultado", "tqDoneTitle": "Vibe Lab concluído!", "tqDoneScore": "{s} de {n} certas", "tqDoneBest": "Melhor de hoje: {n} / 5", "tqPractice": "Praticar mais 5 (Pro)", "tqClose": "Concluir", "tqDaily": "Hoje: {n} / 5 respondidas · Pro ilimitado", "tqLimitTitle": "Você terminou as 5 perguntas de hoje", "tqLimitBody": "O Pro libera rodadas ilimitadas nas {vb} situações.", "tqWrongAdded": "Adicionado ao seu caderno de revisão.", "tqSayIn": "Como dizer em {level}?", "tqProgress": "{i} / {n}", "tqSaveToast": "Salvo no caderno de revisão.", "proNoteToneQuiz": "Tone Lab: 5 perguntas por dia — Pro adiciona prática ilimitada nos {vb} conjuntos.", "proF10t": "Quiz do Vibe Lab — prática ilimitada", "proF10s": "5 perguntas por dia · {vb} situações · ilimitado com Pro", "micAria": "Buscar com microfone", "micStopAria": "Parar microfone", "micHint": "🎙️ Fale no microfone", "micListening": "Ouvindo… fale agora", "micUnsupported": "Este navegador não suporta busca por voz.", "micDenied": "A permissão do microfone foi negada.", "micError": "Erro no microfone — tente de novo.", "micNoSpeech": "Não ouvi direito — tente de novo.", "micResultToast": "Busca por voz: “{q}”", "handsfreeBtn": "🎧 Escuta mãos livres", "handsfreeStop": "Parar mãos livres", "handsfreeNow": "Tocando · {i}/{n}", "handsfreeNextAria": "Próximo", "handsfreeCloseAria": "Fechar player", "handsfreeDone": "Fim da escuta! Muito bem.", "handsfreeEmpty": "Não há frases para ouvir nesta lista.", "handsfreeTrialToast": "As 3 frases de teste acabaram — no Pro é ilimitado.", "proNoteMic": "🎙️ A busca por voz com microfone é exclusiva do MalPop Pro — o reconhecimento em 10 idiomas preenche a busca na hora.", "proNoteHandsfree": "🎧 A escuta mãos livres é ilimitada no Pro — sem Pro, você ouve 3 frases de teste e o aviso do Pro abre.", "klookTitle": "🎟️ Bilhetes de viagem e passeios · Klook", "klookSub": "Trens do aeroporto, balsas, ingressos para atrações, passeios pela ilha e eSIM – reserve com antecedência no Klook.", "klookBtn": "🎟️ Reserve no Klook ↗", "klookNote": "Link de afiliado: podemos receber uma pequena comissão sem custo extra para você.", "vocLoading": "Carregando palavras…", "tabBusiness": "💼 Negócios ({bz})", "tabHumor": "😂 Humor ({hm})", "tabLiteral": "🔄 Literal→Natural ({lt})", "tabConnectors": "🔗 Colar palavras ({gw})", "bizTitle": "Tagalo de negócios — {bz} frases", "bizSub": "E-mail, reuniões, agenda, negociação e tratamento: 5 categorias × 28. 🔊 ouvir, ⭐ salvar, 🔁 revisar.", "bizTipTag": "Como usar", "proNoteBusiness": "As frases PRO ({bzP} de {bz}) abrem com o MalPop Pro. As {bzS} SAMPLE (4 por categoria) já aparecem.", "humTitle": "Humor e entrelinhas — {hm}", "humSub": "O que se diz e o que se quer dizer: não suave, atenuação, ironia, brincadeira, expressões e entrelinhas, com dica de leitura.", "humSaid": "Eles dizem", "humLiteral": "Sentido literal", "humReal": "Sentido real", "humNunchi": "Dica para entender", "proNoteHumor": "As entradas PRO ({hmP} de {hm}) abrem com o MalPop Pro. As {hmS} SAMPLE (5 por categoria) já aparecem.", "litTitle": "Literal → natural — {lt} pares", "litSub": "❌ Tradução literal, estilo livro → ✅ tagalo natural, com o motivo em uma linha.", "litWrong": "Literal (soa estranho)", "litRight": "Tagalo natural", "litWhy": "Por quê", "litCount": "{n} pares", "litCountOne": "1 par", "proNoteLiteral": "Os pares PRO ({ltP} de {lt}) abrem com o MalPop Pro. Os {ltS} SAMPLE (4 por categoria) já aparecem.", "connTitle": "Palavras de cola - pacote {gw}", "connSub": "naman · lang · pala · ba · kasi · talaga · po / opo… 200 frases para colar palavras com significado de uma linha para iniciantes e um exemplo.", "connGuideTitle": "🔗 O que são palavras-cola?", "connGuideBody": "São as palavras «cola» que unem as frases. Aprenda apenas um e sua fala soará muito mais natural.", "connEasy": "Em palavras simples", "connExample": "Exemplo", "gwCount": "{n}", "gwCountOne": "1", "proNoteConnectors": "Palavras cola PRO ({gwP} de {gw}) abertas com MalPop Pro. As palavras {gwS} AMOSTRA (3 por categoria) estão abertas agora.", "gsBusiness": "💼 Negócios", "gsHumor": "😂 Humor", "gsLiteral": "🔄 Tagalo natural", "gsConnectors": "🔗 Colar palavras", "srcBusiness": "Negócios", "srcHumor": "Humor", "srcLiteral": "Tagalo natural", "srcConnectors": "Cole palavras", "emg113": "Linha direta da polícia 113 – Itália e alguns países", "emg118": "Linha direta de ambulância 118 – Itália e alguns países", "emg143": "Cruz Vermelha Filipina · Ambulância e sangue (143)", "emg8888": "Centro de Reclamações do Cidadão — linha direta do governo (8888)", "gsearchTotal": "🔍 {n} itens pesquisáveis ​​— todas as guias de uma vez.", "ttsNoVoice": "Este dispositivo não tem voz em filipino — leia o guia de pronúncia em voz alta."},
   };
 
+  /* ✨ WHY hero i18n — 3-second scene chips + trust line (10 learner UI languages) */
+  var I18N_WHY = {
+    en: { heroTitle: 'Joke, connect,<br>and feel at home<br>in real Tagalog.', heroTrust: '16,439 items · native AI MP3 · by ONVIA', whyChipTravel: 'Travel', whyChipLove: 'Love & Daily', whyChipWork: 'Work & Opportunity', whySceneAria: 'Pick a scene', whyPlayAria: 'Play at 1.0x', whySlowAria: 'Play slowly at 0.8x', whyError: "Couldn't load the sound — check your connection." },
+    ko: { heroTitle: '농담도 통하고, 마음도 통해,<br>진짜 타갈로그어로 편안하게.', heroTrust: '16,439개 항목 · 원어민 AI MP3 · by ONVIA', whyChipTravel: '여행', whyChipLove: '연애·일상', whyChipWork: '직장·기회', whySceneAria: '장면 고르기', whyPlayAria: '1.0x로 재생', whySlowAria: '0.8x로 느리게 재생', whyError: '소리를 불러오지 못했어요 — 연결을 확인해 주세요.' },
+    ja: { heroTitle: '笑って、つながって、<br>本物のタガログ語で<br>くつろぐ。', heroTrust: '16,439 フレーズ · ネイティブ AI MP3 · by ONVIA', whyChipTravel: '旅行', whyChipLove: '恋愛・日常', whyChipWork: '仕事・チャンス', whySceneAria: '場面を選ぶ', whyPlayAria: '1.0倍で再生', whySlowAria: '0.8倍でゆっくり再生', whyError: '音声を読み込めませんでした — 接続を確認してください。' },
+    zh: { heroTitle: '开得起玩笑，聊得来，<br>说他加禄语像在家一样。', heroTrust: '16,439 句 · 母语级 AI MP3 · by ONVIA', whyChipTravel: '旅行', whyChipLove: '恋爱·日常', whyChipWork: '职场·机会', whySceneAria: '选择一个场景', whyPlayAria: '以 1.0 倍播放', whySlowAria: '以 0.8 倍慢速播放', whyError: '无法加载音频 — 请检查网络连接。' },
+    es: { heroTitle: 'Bromea, conecta<br>y siéntete como en casa<br>en tagalo de verdad.', heroTrust: '16.439 elementos · MP3 de IA nativa · by ONVIA', whyChipTravel: 'Viaje', whyChipLove: 'Amor y día a día', whyChipWork: 'Trabajo y oportunidad', whySceneAria: 'Elige una escena', whyPlayAria: 'Reproducir a 1.0x', whySlowAria: 'Reproducir despacio a 0.8x', whyError: 'No se pudo cargar el sonido — revisa tu conexión.' },
+    vi: { heroTitle: 'Đùa vui, kết nối<br>và thấy như ở nhà<br>bằng tiếng Tagalog thật.', heroTrust: '16.439 câu · MP3 AI giọng bản xứ · by ONVIA', whyChipTravel: 'Du lịch', whyChipLove: 'Tình yêu & đời thường', whyChipWork: 'Công việc & cơ hội', whySceneAria: 'Chọn một cảnh', whyPlayAria: 'Phát 1.0x', whySlowAria: 'Phát chậm 0.8x', whyError: 'Không tải được âm thanh — hãy kiểm tra kết nối.' },
+    th: { heroTitle: 'พูดเล่น หัวเราะ<br>และรู้สึกเหมือนอยู่บ้าน<br>ด้วยภาษาตากาล็อกจริง ๆ', heroTrust: '16,439 รายการ · MP3 AI เสียงเจ้าของภาษา · by ONVIA', whyChipTravel: 'ท่องเที่ยว', whyChipLove: 'ความรัก & ชีวิตประจำวัน', whyChipWork: 'งาน & โอกาส', whySceneAria: 'เลือกฉาก', whyPlayAria: 'เล่นที่ 1.0x', whySlowAria: 'เล่นช้า ๆ ที่ 0.8x', whyError: 'โหลดเสียงไม่สำเร็จ — โปรดตรวจสอบการเชื่อมต่อ' },
+    fr: { heroTitle: 'Plaisantez, créez des liens<br>et sentez-vous chez vous<br>en vrai tagalog.', heroTrust: '16 439 éléments · MP3 IA voix natives · by ONVIA', whyChipTravel: 'Voyage', whyChipLove: 'Amour & quotidien', whyChipWork: 'Travail & opportunité', whySceneAria: 'Choisissez une scène', whyPlayAria: 'Lire à 1.0x', whySlowAria: 'Lire lentement à 0.8x', whyError: 'Impossible de charger le son — vérifiez votre connexion.' },
+    de: { heroTitle: 'Mach Witze, sei dabei,<br>fühl dich wie zu Hause<br>auf echtem Tagalog.', heroTrust: '16.439 Einträge · KI-MP3 in Muttersprache · by ONVIA', whyChipTravel: 'Reise', whyChipLove: 'Liebe & Alltag', whyChipWork: 'Beruf & Chance', whySceneAria: 'Szene wählen', whyPlayAria: 'Mit 1.0x abspielen', whySlowAria: 'Langsam mit 0.8x abspielen', whyError: 'Sound konnte nicht geladen werden — prüfe deine Verbindung.' },
+    pt: { heroTitle: 'Faça uma piada, crie laços<br>e se sinta em casa<br>falando tagalo de verdade.', heroTrust: '16.439 itens · MP3 de IA nativa · by ONVIA', whyChipTravel: 'Viagem', whyChipLove: 'Amor e dia a dia', whyChipWork: 'Trabalho e oportunidade', whySceneAria: 'Escolha uma cena', whyPlayAria: 'Reproduzir em 1.0x', whySlowAria: 'Reproduzir devagar em 0.8x', whyError: 'Não foi possível carregar o som — verifique sua conexão.' }
+  };
+  Object.keys(I18N_WHY).forEach(function (l) {
+    if (!I18N[l]) return;
+    Object.keys(I18N_WHY[l]).forEach(function (k) { I18N[l][k] = I18N_WHY[l][k]; });
+  });
+
 
   /* ═══════════════ Storage & state ═══════════════ */
   var LS = {
@@ -16838,12 +16856,14 @@
     return mp3.el;
   }
   function stopMp3() {
+    whyStop();
     mp3.token++;
     if (mp3.el) {
       try { mp3.el.onended = null; mp3.el.onerror = null; mp3.el.pause(); } catch (e) {}
     }
   }
   function playMp3(url, rate, onEnd, onFail) {
+    whyStop();
     var el = mp3El();
     if (!el || !url) { if (onFail) onFail(); return false; }
     var my = ++mp3.token, done = false;
@@ -17073,6 +17093,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     applyStaticI18n();
+    whySyncLang();
     updateStreakBadge();
     updateMicUI();
     if (hf.active) hfUpdateBar();
@@ -20105,6 +20126,134 @@
     document.body.classList.toggle('phon-off', !state.phon);
   }
 
+  /* ───────── ✨ WHY hero — 3-second scene chips + slim sample card ─────────
+     WHY headline → tap ✈️ / 💕 / 💼 → one real line plays from an existing native MP3
+     (repo-local audio/sample + Backblaze B2 · no new audio is generated). */
+  var WHY_SCENES = {
+    travel: { text: "Nasaan po ang check-in counter?", meaning: {
+      en: "Where is the check-in counter?", ko: "체크인 카운터가 어디예요?", ja: "チェックインカウンターはどこですか？", zh: "值机柜台在哪里？",
+      es: "¿Dónde está el mostrador de facturación?", vi: "Quầy làm thủ tục ở đâu?", th: "เคาน์เตอร์เช็กอินอยู่ที่ไหน",
+      fr: "Où se trouve le comptoir d'enregistrement ?", de: "Wo ist der Check-in-Schalter?", pt: "Onde fica o balcão de check-in?" } },
+    love: { text: "Ang ganda ng ngiti mo, nakakasaya ng araw ko.", meaning: {
+      en: "Your smile is beautiful — it makes my day.", ko: "네 미소가 참 곱다 — 덕분에 오늘 하루가 좋아.", ja: "笑顔がとても素敵で、一日が明るくなる。", zh: "你的笑容很美——让我的这一天都亮了起来。",
+      es: "Tu sonrisa es preciosa — me alegra el día.", vi: "Nụ cười của bạn thật đẹp — làm ngày của tôi vui hẳn.", th: "รอยยิ้มของคุณสวยมาก — ทำให้วันนี้ของฉันสดใส",
+      fr: "Ton sourire est magnifique — il illumine ma journée.", de: "Dein Lächeln ist wunderschön — es macht meinen Tag.", pt: "Seu sorriso é lindo — alegra o meu dia." } },
+    work: { text: "Anong oras po nagsisimula ang trabaho?", meaning: {
+      en: "What time does work start?", ko: "일은 몇 시에 시작해요?", ja: "仕事は何時に始まりますか？", zh: "几点开始上班？",
+      es: "¿A qué hora empieza el trabajo?", vi: "Mấy giờ thì bắt đầu làm việc?", th: "เริ่มงานกี่โมง",
+      fr: "À quelle heure commence le travail ?", de: "Wann beginnt die Arbeit?", pt: "A que horas começa o trabalho?" } }
+  };
+  var whySceneId = null;
+  var whyPlayingBtn = null;
+  var whyBound = false;
+  var whyErred = false;
+
+  function whyAudioEl() { return $('#whyAudio'); }
+  function whyClipFor(text) {
+    var src = null;
+    try { src = sampleAudioFor(text); } catch (e) { src = null; }
+    if (!src) { try { src = b2AudioFor(text); } catch (e) {} }
+    return src;
+  }
+  function whySyncLang() {
+    var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
+    if (p1) p1.setAttribute('aria-label', t('whyPlayAria'));
+    if (p08) p08.setAttribute('aria-label', t('whySlowAria'));
+    if (!whySceneId) return;
+    var sc = WHY_SCENES[whySceneId];
+    var mean = $('#whyMeaning');
+    if (sc && mean) mean.textContent = sc.meaning[state.lang] || sc.meaning.ko || '';
+  }
+  function whyPaint() {
+    var a = whyAudioEl();
+    var playing = !!(a && !a.paused && !a.ended && whyPlayingBtn);
+    $$('.why-play').forEach(function (b) {
+      var on = playing && b === whyPlayingBtn;
+      b.classList.toggle('is-playing', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function whyStop() {
+    var a = whyAudioEl();
+    if (a) { if (!a.paused) { try { a.pause(); } catch (e) { /* ignore */ } } }
+    whyPlayingBtn = null;
+    whyPaint();
+  }
+  function whyStopOthers() {
+    try { if (loop.active) stopLoop(true); } catch (e) {}
+    try { stopMp3(); } catch (e) {}
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function whySelect(sceneId, autoplay) {
+    var sc = WHY_SCENES[sceneId];
+    if (!sc) return;
+    whySceneId = sceneId;
+    whyErred = false;
+    var card = $('#whyCard'), say = $('#whySay'), mean = $('#whyMeaning');
+    if (say) say.textContent = sc.text;
+    if (mean) mean.textContent = sc.meaning[state.lang] || sc.meaning.ko || '';
+    if (card) card.hidden = false;
+    $$('.why-chip').forEach(function (b) {
+      var on = b.getAttribute('data-scene') === sceneId;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (autoplay) whyPlay(1.0);
+  }
+  function whyPlay(rate) {
+    var sc = whySceneId ? WHY_SCENES[whySceneId] : null;
+    var a = whyAudioEl();
+    if (!sc || !a) return;
+    var src = whyClipFor(sc.text);
+    if (!src) return;
+    whyErred = false;
+    try { whyStopOthers(); } catch (e) {}
+    try { a.pause(); } catch (e) {}
+    if (a.getAttribute('data-src') !== src) {
+      a.setAttribute('data-src', src);
+      a.src = src;
+    }
+    try { a.currentTime = 0; } catch (e) {}
+    a.defaultPlaybackRate = rate;
+    a.playbackRate = rate;
+    try { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; } catch (e) {}
+    whyPlayingBtn = rate < 1 ? $('#whyPlaySlow') : $('#whyPlay1x');
+    whyPaint();
+    var p = null;
+    try { p = a.play(); } catch (e) { whyPlayFailed(); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { whyErred = false; whyPaint(); }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (err && err.name === 'NotAllowedError') { whyPlayingBtn = null; whyPaint(); return; }
+        whyPlayFailed();
+      });
+    }
+  }
+  function whyPlayFailed() {
+    whyPlayingBtn = null;
+    whyPaint();
+    if (!whyErred) { whyErred = true; showToast(t('whyError')); }
+  }
+  function initWhy() {
+    if (whyBound) return;
+    var wrap = $('#whyTry');
+    if (!wrap) return;
+    whyBound = true;
+    $$('.why-chip').forEach(function (b) {
+      b.addEventListener('click', function () { whySelect(b.getAttribute('data-scene'), true); });
+    });
+    var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
+    if (p1) p1.addEventListener('click', function () { whyPlay(1.0); });
+    if (p08) p08.addEventListener('click', function () { whyPlay(0.8); });
+    var a = whyAudioEl();
+    if (a) {
+      a.addEventListener('playing', whyPaint);
+      a.addEventListener('pause', function () { if (a.paused) { whyPlayingBtn = null; whyPaint(); } });
+      a.addEventListener('ended', function () { whyPlayingBtn = null; whyPaint(); });
+      a.addEventListener('error', function () { if (a.getAttribute('data-src')) whyPlayFailed(); });
+    }
+  }
+
   /* ═══════════════ Init ═══════════════ */
   function detectLang() {
     var saved = store.get(LS.lang);
@@ -20136,6 +20285,8 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     applyStaticI18n();
+    initWhy();
+    whySyncLang();
     questLoad();
     renderQuest();
     updateStreakBadge();
@@ -20183,6 +20334,10 @@
     b2AudioMap: B2_AUDIO_MAP,
     b2AudioBase: B2_AUDIO_BASE,
     b2AudioDir: B2_AUDIO_DIR,
+    whySelect: whySelect,
+    whyPlay: whyPlay,
+    whyStop: whyStop,
+    whyState: function () { var a = whyAudioEl(); return { scene: whySceneId, playing: !!(a && !a.paused && whyPlayingBtn), rate: a ? a.playbackRate : null, src: a ? a.currentSrc || a.src : '' }; },
     playSample: function (text, rate) {
       var u = sampleAudioFor(text);
       if (!u) return false;
