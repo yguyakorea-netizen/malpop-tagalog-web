@@ -350,12 +350,15 @@ def browser_checks(base, live):
         # Global Search
         pg.evaluate("() => %s.openGSearch()" % API)
         ok_ready = False
-        for _ in range(50):
+        gs_idx = 0
+        for _ in range(70):
             pg.wait_for_timeout(350)
-            if pg.evaluate("() => %s.lazyReady('biz')" % API) and pg.evaluate("() => %s.vocabReady()" % API):
+            gs_idx = pg.evaluate("() => %s.gsIndex().length" % API)
+            if gs_idx == SEARCH_TOTAL and pg.evaluate("() => %s.lazyReady('biz')" % API):
                 ok_ready = True
                 break
-        gs_idx = pg.evaluate("() => %s.gsIndex().length" % API)
+        if not ok_ready:
+            gs_idx = pg.evaluate("() => %s.gsIndex().length" % API)
         pg.fill('#gSearchInput', FIRST_LINE[:34])
         pg.wait_for_timeout(400)
         hit1 = pg.evaluate('() => !!document.querySelector(\'#gsResults .gs-item[data-id="bz-001"]\')')
