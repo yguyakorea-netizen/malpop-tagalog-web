@@ -38,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE) if os.path.basename(HERE) == 'qa' else HERE
 WD = '/workspace/work-tl-biz200'
 LIVE = 'https://tl.malpop.com/'
-VER = 'app.js?v=20270102biz200bb'
+VER = 'app.js?v=20270102biz200b'
 PRO_KEY = 'malpop_tl_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/tagalog/audio/b2/'

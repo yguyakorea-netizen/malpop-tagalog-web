@@ -16,7 +16,7 @@ import argparse, functools, http.server, json, os, socketserver, sys, threading,
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LIVE = 'https://tl.malpop.com/'
-VER = 'app.js?v=20270102biz200bb'
+VER = 'app.js?v=20270102biz200b'
 PRO_KEY = 'malpop_tl_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip"})
 
