@@ -82,6 +82,7 @@
 <link rel="stylesheet" href="taboos.css?v=20270102a">
 <link rel="stylesheet" href="lang-picker.css?v=20270102lp2">
 <link rel="stylesheet" href="commute.css?v=20270102cm1">
+<link rel="stylesheet" href="sit-accordion.css?v=20270102acc1">
   <meta name="naver-site-verification" content="976587165a647c938055227630565755cd30a4a7" />
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
 <script id="vipPass">
@@ -434,6 +435,19 @@
         <h2 data-i18n="survTitle">Travel Survival — 3,000 phrases</h2>
         <p data-i18n="survSub">19 real-life situations — airport, immigration, hotel, restaurant, taxi, café, shopping, hospital, emergency, nightlife, post office, renting, salon, boats, church, delivery, accidents, paperwork, weddings.</p>
       </div>
+      <!-- 🔍 Survival v3.0 (2027-01-02) — top search box + 1-line category accordion (sit-accordion.css · sit-accordion.js) -->
+      <div class="sit-search" role="search" aria-label="Search situations and phrases">
+        <div class="sit-search-box">
+          <svg class="sit-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8L20.5 20.5"/></svg>
+          <input id="sitSearchInput" class="sit-search-in" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search situations and phrases…" data-i18n-ph="survSearch" data-i18n-aria="survSearch" aria-label="Search situations and phrases">
+          <button type="button" class="sit-search-clear" id="sitSearchClear" aria-label="Clear search" data-i18n-aria="survClear" hidden>×</button>
+        </div>
+      </div>
+      <div id="sitAccordion" class="sit-acc" role="region" aria-label="Situation categories"></div>
+      <div id="sitSearchPanel" class="sit-search-res" hidden></div>
+      <div class="hf-row">
+        <button class="hf-btn-lg" type="button" id="survHandsfree" data-handsfree="survival" aria-pressed="false" data-i18n="handsfreeBtn">🎧 Hands-free listening</button>
+      </div>
       <!-- 🎟️ Klook affiliate banner — Adpick link, rel="sponsored", disclosed in the localized notice at the bottom of this panel -->
       <section class="klook-card" id="klookCard" aria-labelledby="klookTitle">
         <span class="klook-ico" aria-hidden="true">🎟️</span>
@@ -476,23 +490,6 @@
           </div>
         </div>
       </section>
-      <div class="search-wrap">
-        <span class="search-ico" aria-hidden="true">🔍</span>
-        <input id="survSearch" class="search-input" type="search" inputmode="search" autocomplete="off" spellcheck="false" data-i18n-ph="survSearch" placeholder="Search Tagalog or your language…" data-i18n-aria="searchSurvAria" aria-label="Search phrases">
-        <button id="survSearchClear" class="search-clear" type="button" hidden data-i18n-aria="survClear" aria-label="Clear search">✕</button>
-      </div>
-      <div class="pills" id="survPills" data-i18n-aria="categoryFilterAria" aria-label="Category filter"></div>
-      <div class="cat-banner" id="survBanner"></div>
-      <div class="hf-row">
-        <button class="hf-btn-lg" type="button" id="survHandsfree" data-handsfree="survival" aria-pressed="false" data-i18n="handsfreeBtn">🎧 Hands-free listening</button>
-      </div>
-      <div class="list-meta">
-        <span class="count" id="survCount">3,000 phrases</span>
-        <span id="survHint" data-i18n="metaHint"></span>
-      </div>
-      <div class="card-list" id="survList"></div>
-      <div class="more-row"><button class="more-btn" type="button" id="survMore" hidden></button></div>
-      <div class="empty" id="survEmpty" hidden></div>
       <p class="aff-note" id="survAffNote" data-i18n="klookNote">Affiliate link: we may earn a small commission at no extra cost to you.</p>
     </section>
 
@@ -740,5 +737,6 @@ window.MALPOP_STAMP_CFG = {
 <script src="hermes.js?v=20270102i18n1"></script>
 <!-- 🚇 Commute 10 — 10-minute audio playlist · offline pack (Cache API) · 1080×1920 story card -->
 <script src="commute.js?v=20270102cm1" defer></script>
+<script src="sit-accordion.js?v=20270102acc1" defer></script>
 </body>
 </html>
