@@ -1,11 +1,11 @@
-# MalPop Tagalog — tl.malpop.com (v2.1 · 16,120-item club)
+# MalPop Tagalog — tl.malpop.com (v2.1 · 16,320-item club)
 
 Real Tagalog one pop at a time — a mobile-first, zero-build static web app for **10 learner UI languages**
 (`en · ko · ja · zh · es · vi · th · fr · de · pt`).
 
-> Status: **v2.1 — 🏆 16,120-item global search** (Vocab 7,000 · Patterns 5,000 · Survival 3,000 · **💘 Rizz 100** · 2026-12-30) · 🔊 native MP3 **16,439 clips** (135 pronunciation + 367 repo-local free-sample + **15,937 PRO on Backblaze B2** incl. **Rizz +70** · **Vibe +150** · **B2 5차 +1,000** · **B2 6차 +1,000** · **B2 7차 +1,000** · **B2 8차 +1,000** · **B2 9차 +1,000** · **B2 10차 +1,000** · **B2 11차 +1,000** · **B2 12차 +1,000** · **B2 13차 +1,000** · **B2 14차 +217 피날레 · Patterns PRO 100%** · **B2 15차 +1,000 · Vibe·Rizz·Glue PRO 100% + Textbook 489** · **B2 16차 +1,000 · Textbook PRO 100% + Vocab 971 · 15K 돌파** · **B2 17차 +1,000 · Vocab 1,000 · 타갈로그어 16K 완주**) · home 「💘 Rizz · 100」 quick-open CTA · https://tl.malpop.com/ · GitHub Pages (`main`, `/` root)
+> Status: **v2.1 — 🏆 16,320-item global search** (Vocab 7,000 · Patterns 5,000 · Survival 3,000 · **💘 Rizz 100** · 2026-12-30) · 🔊 native MP3 **16,639 clips** (135 pronunciation + 367 repo-local free-sample + **15,937 PRO on Backblaze B2** incl. **Rizz +70** · **Vibe +150** · **B2 5차 +1,000** · **B2 6차 +1,000** · **B2 7차 +1,000** · **B2 8차 +1,000** · **B2 9차 +1,000** · **B2 10차 +1,000** · **B2 11차 +1,000** · **B2 12차 +1,000** · **B2 13차 +1,000** · **B2 14차 +217 피날레 · Patterns PRO 100%** · **B2 15차 +1,000 · Vibe·Rizz·Glue PRO 100% + Textbook 489** · **B2 16차 +1,000 · Textbook PRO 100% + Vocab 971 · 15K 돌파** · **B2 17차 +1,000 · Vocab 1,000 · 타갈로그어 16K 완주**) · home 「💘 Rizz · 100」 quick-open CTA · https://tl.malpop.com/ · GitHub Pages (`main`, `/` root)
 
-## Tabs (9) — 16,120 search-index items
+## Tabs (10) — 16,320 search-index items
 
 | # | Tab | Items | Notes |
 |---|-----|-------|-------|
@@ -17,10 +17,11 @@ Real Tagalog one pop at a time — a mobile-first, zero-build static web app for
 | 6 | 🌍 Tagalog vs Taglish · Cebuano/Bisaya · Ilocano · Hiligaynon | 400 | Taglish 100 · Bisaya 100 · Ilocano 100 · Ilonggo 100 · eager `data-regional-2.js` (+300) |
 | 7 | 📚 Textbook vs Real | 275 | 12 SAMPLE / 263 PRO · eager `data-textbook-2.js` (+215) |
 | 8 | 🔗 Glue Words | 200 | 5 categories × 40 — connectors · adverbs & particles · fillers · po↔ka pairs · linking phrases · easy meaning in 10 UI languages · lazy `data-connectors-100.js` + `data-connectors-pack2.js` |
-| 9 | 🎮 Survival Quiz | 5 levels × 8 Q | vocabulary → café & shopping → travel & hotel → regional Tagalog → textbook vs real |
+| 9 | 💼 Business Tagalog | 200 | lazy `data-business-200.js` · 5 categories × 40 (email · meeting · schedule · negotiation · titles) · 20 SAMPLE / 180 PRO · **2027-01-02 new pack `bz-001`–`bz-200` · 200 Backblaze B2 native MP3 `tagalog/audio/b2/bz-001..bz-200.mp3`** · category pills · 🎧 handsfree · Global Search + Review Notebook |
+| 10 | 🎮 Survival Quiz | 5 levels × 8 Q | vocabulary → café & shopping → travel & hotel → regional Tagalog → textbook vs real |
 
 Plus: 🔥 Daily 3-Min Quest + flame calendar (weekly freeze) · 🔁 Review Notebook (SRS 1·3·7·14 days) ·
-🎧 Handsfree listening · 🔍 Global search (**16,120** items) · 🎙️ Pro mic voice search · cream `#FBF5EA` light-only theme.
+🎧 Handsfree listening · 🔍 Global search (**16,320** items = 16,120 + 200 business) · 🎙️ Pro mic voice search · cream `#FBF5EA` light-only theme.
 
 ## Files
 
@@ -34,7 +35,7 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar (weekly freeze) · 🔁 Review Not
 - `data-connectors-100.js` (100) + `data-connectors-pack2.js` (100) = **200**
 - `audio/pron/*.mp3` — 135 native pronunciation clips (45 sounds × head + ex1 + ex2)
 - `audio/sample/*.mp3` — **367 native free-sample MP3s** (Sulafat · 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms trim · 3.5 MB): Survival 29 situations (base 9 × 6 · ext2 10 × 5 · ext3 10 × 3–5 = 100 clips · sv-airport-03 … sv-beach-03) · Vocab 23 categories × (word + example) · Patterns 30 SAMPLE patterns × 2 examples + first 26 PRO beginner patterns (pt-b-11 … 36 × 2 = 52 clips) · Vibe first 4 sets × 3 temperatures · Rizz all 6 · Regional 4 regions × 2 × (Tagalog + regional) · Textbook first 4 × (textbook + real) · Glue Words all 15 × (word + example) — mapped by exact Tagalog text in `app.js` `SAMPLE_AUDIO_MAP` (367 keys → 367 clips). Mapped text always plays `<audio>` first at 1.0x / 0.8x (playbackRate, also 0.75x) and 🔁 3x loop; unmapped text falls back to the existing `fil-PH` voice-first TTS.
-- ☁️ **Backblaze B2 PRO MP3s (15,937 clips, 2027-01-01 · 1호기 500 + 2호기 1,000 + 3호기 1,000 + 4호기 1,000 + 5호기 70 Rizz + 6호기 150 Vibe + 7호기 1,000 + 8호기 1,000 + 9호기 1,000 + 10호기 1,000 + 11호기 1,000 + 12호기 1,000 + 13호기 1,000 + 14호기 1,000 + 15호기 1,000 + 16호기 217 + 17호기 1,000 + 18호기 1,000 + 19호기 1,000)** — bucket `malpop-audio` (Public · us-west-004 · CORS + Range) → `https://f004.backblazeb2.com/file/malpop-audio/tagalog/audio/b2/<id>.mp3` · **NOT stored in this repo** (GitHub Pages stays light) · voice `fil-PH-BlessicaNeural` (edge-tts · 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms trim)
+- ☁️ **Backblaze B2 PRO MP3s (16,137 clips, 2027-01-02 · 1호기 500 + 2호기 1,000 + 3호기 1,000 + 4호기 1,000 + 5호기 70 Rizz + 6호기 150 Vibe + 7호기 1,000 + 8호기 1,000 + 9호기 1,000 + 10호기 1,000 + 11호기 1,000 + 12호기 1,000 + 13호기 1,000 + 14호기 1,000 + 15호기 1,000 + 16호기 217 + 17호기 1,000 + 18호기 1,000 + 19호기 1,000)** — bucket `malpop-audio` (Public · us-west-004 · CORS + Range) → `https://f004.backblazeb2.com/file/malpop-audio/tagalog/audio/b2/<id>.mp3` · **NOT stored in this repo** (GitHub Pages stays light) · voice `fil-PH-BlessicaNeural` (edge-tts · 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms trim)
   - **1호기 500**: Survival 188 (all PRO of the 9 base situations `sv-airport-07` … `sv-emergency-20` + `sv-airport-031`·`032`) + Patterns 312 (156 patterns × 2 examples: `pt-b-37…100` · `pt-t-11…100` · `pt-p-11…16`)
   - **2호기 1,000**: Survival 508 (`data-survival-pack2.js` PRO continuation `sv-airport-033` … `sv-cafe-110` — airport 83 · immigration 85 · hotel 85 · restaurant 85 · taxi 85 · cafe 85) + Patterns 492 (246 patterns × both examples: `pt-p-17…100` excl. `pt-p-88` = 83 polite + `pt-b-101…263` = 163 beginner) · ASR sample 150/150 ≥ 0.75 (median 0.979 · min 0.784)
   - **3호기 1,000**: Survival 438 (`data-survival-pack2.js` remainder `sv-shopping-031` … `sv-emergency-100` = 249 — shopping 84 · hospital 85 · emergency 80, completes pack2 — + `data-survival-ext2.js` PRO `sv-nightlife-06` … `sv-post-100` = 189 — nightlife 95 · post 94) + Patterns 562 (281 patterns × both examples: `pt-b-264` … `pt-b-544` — beginner) · ASR sample 150/150 ≥ 0.75 (median 1.000 · min 0.750)
@@ -59,10 +60,14 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar (weekly freeze) · 🔁 Review Not
 - `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` (`com.onvia.malpoptagalog`) · `CNAME` (`tl.malpop.com`) · `robots.txt` · `sitemap.xml`
 - `qa/verify_16000.py` — local QA (Playwright 1280×900 + 390×844) · `qa/verify_live_16000.py` — live QA on https://tl.malpop.com/
 
+- **`qa/verify_biz200.py`** — **v2.1b Business 200 QA** (local / live) — 💼 `data-business-200.js` 200 lines (5 × 40 · 20 SAMPLE / 180 PRO) · multiples 0 · ☁️ `B2_AUDIO_MAP` 16,137 keys (+200 = `audio/b2_map.json` mirror) · B2 GET 200 + real `<audio>` playback (bz-001 · bz-041 · bz-200) · 10-language UI (en/ko/ja) 200 · 🔍 Global Search 16,320 · desktop 1280 + mobile 390 overflow 0 · console 0 · tofu 0
+
 ## Local run & QA
 
 ```bash
 python3 -m http.server 8790            # http://127.0.0.1:8790/
+python3 qa/verify_biz200.py                      # 💼 Business Tagalog 200 + B2 16,137 + Search 16,320 (local)
+python3 qa/verify_biz200.py --live --shot        # same against https://tl.malpop.com/ + proof screenshot
 python3 qa/verify_16000.py             # 16,000 checks → qa/out/report_16000.txt
 python3 qa/verify_live_16000.py        # live QA + evidence downloads/malpop-tl-16k-live-2026-12-30.png
 python3 qa/verify_b2pro500.py          # ☁️ 1호기 +500 PRO on Backblaze B2 QA (26 checks · B2 500 URL HEAD + CORS + Playwright local)
@@ -141,3 +146,5 @@ python3 qa/verify_b2pro15937.py --live --play --http   # full LIVE QA on https:/
 ```
 
 Deploy target: GitHub Pages + custom domain `tl.malpop.com` (CNAME included).
+
+  - **18호기 200 (2027-01-02 · 💼 Business Tagalog 200 — new pack)**: `bz-001` … `bz-200` (email 40 · meeting 40 · schedule 40 · negotiation 40 · titles 40 · 20 SAMPLE / 180 PRO · 100% original · duplicates 0 vs every other tab) · first `bz-001` 「Mahal na kliyente, sumusulat po ako upang kumpirmahin ang ating pulong bukas.」 · last `bz-200` 「Lubos na gumagalang, nawa'y magkaroon po kayo ng masaganang taon sa trabaho.」 · fil-PH-BlessicaNeural 24 kHz mono 48 kbps · loudnorm −16 LUFS · 200/200 mp3 · 3,568,992 B · 0.92–4.81 s (median 2.79 s) · bad 0 · ID3 0 · md5 unique 200 · ASR faster-whisper small (tl) 200/200 ≥ 0.80 (median 0.978 · mean 0.973 · min 0.885 · no retake) · B2 `tagalog/audio/b2/bz-001..bz-200.mp3` PUT 200/200 (ETag == md5) · ListObjectsV2 → 16,157 objects · 191,373,792 B (missing 0 · mismatch 0 · extra 0) · `B2_AUDIO_MAP` 16,137 keys · 🔍 Global Search 16,320 · `app.js?v=20270102biz200`

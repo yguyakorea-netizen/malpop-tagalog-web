@@ -3,7 +3,7 @@
 """🎙️ MalPop Tagalog — +200 core MP3 QA (Survival +100 · Patterns +100 → 367 sample · 502 native clips).
 
 Checks
-  A. Repo: audio/sample 367 files (+200 new: sv-* 100 · pt-*-ex* 100) · pron 135 → 502 total · SAMPLE_AUDIO_MAP 367 keys · index.html app.js?v=20261230core200
+  A. Repo: audio/sample 367 files (+200 new: sv-* 100 · pt-*-ex* 100) · pron 135 → 502 total · SAMPLE_AUDIO_MAP 367 keys · index.html app.js?v=20270102biz200
   B. Local/LIVE HTTP: all 367 sample MP3 + 135 pron MP3 return 200 · new 200 map entries resolve to audio/sample/<id>.mp3
   C. UI: Survival card sv-airport-03 Listen → <audio> audio/sample/sv-airport-03.mp3 · new bank situation sv-bank-01 → sv-bank-01.mp3
   D. UI: Patterns SAMPLE pt-b-03 ex1 → pt-b-03-ex1.mp3 · PRO pt-b-11 ex1 (Pro unlocked) → pt-b-11-ex1.mp3
@@ -16,7 +16,7 @@ import argparse, functools, http.server, json, os, socketserver, sys, threading,
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LIVE = 'https://tl.malpop.com/'
-VER = 'app.js?v=20261230core200'
+VER = 'app.js?v=20270102biz200'
 PRO_KEY = 'malpop_tl_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip"})
 

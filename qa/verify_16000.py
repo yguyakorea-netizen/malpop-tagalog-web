@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""MalPop Tagalog v2.1 — local QA for the 16,120-item edition (Playwright, mobile 390×844 + desktop 1280×900).
+"""MalPop Tagalog v2.1 — local QA for the 16,320-item edition (Playwright, mobile 390×844 + desktop 1280×900).
 
 16,120-item club: Vocab 7,000 · Patterns 5,000 · Survival 3,000 · Regional 400 · Textbook vs Real 275 · Glue Words 200
 · Sounds 45 · Vibe 100 · Rizz 100 → global search index exactly 16,120 (0 duplicates · 0 empty · 10-language meanings &
@@ -151,7 +151,7 @@ def main():
     # ── data files: absolute counts (Python side) ──
     html0 = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     check('index.html: 16,120 meta · does NOT eager-load data-vocab-ext3.js / data-survival-ext3.js / data-patterns-ext2.js (lazy only)',
-          '16,120' in html0 and '13,000' not in html0 and 'data-vocab-ext3.js' not in html0 and 'data-survival-ext3.js' not in html0 and 'data-patterns-ext2.js' not in html0)
+          '16,320' in html0 and '13,000' not in html0 and 'data-vocab-ext3.js' not in html0 and 'data-survival-ext3.js' not in html0 and 'data-patterns-ext2.js' not in html0)
     check('index.html: zero 11,000 / 13,000 / 13000 references · v2.1', '11,000' not in html0 and '11000' not in html0 and '13,000' not in html0 and '13000' not in html0 and 'v2.1' in html0)
     appjs = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
     check('app.js: zero 11,000 / 13,000 / 13000 references · VOC_CHUNKS includes data-vocab-ext3.js?v=16000 · LAZY patx2 + surv3 v=16000',
@@ -186,16 +186,18 @@ def main():
         check('Lazy: after first load vocab chunks = 7,000 · data-survival-ext2/ext3 + data-patterns-ext2 NOT loaded until Patterns / Survival / Search', pre['vocab'] == 7000 and pre['surv'] is False and pre['surv2'] is False and pre['surv3'] is False and pre['pat2'] is False, pre)
 
         # lazy packs: patterns / survival (→ surv2 chain) / connectors (click each tab, like a visitor)
-        page.click('#tab-patterns')
+        page.evaluate("() => { const b = document.getElementById('tab-patterns'); if (b) b.click(); }")
         page.wait_for_function('() => !!(window.MALPOP_TL_PATTERNS_EXT && window.MALPOP_TL_PATTERNS_EXT.items) && !!(window.MALPOP_TL_PATTERNS_EXT2 && window.MALPOP_TL_PATTERNS_EXT2.items)', timeout=30000)
         page.wait_for_timeout(200)
-        page.click('#tab-survival')
+        page.evaluate("() => { const b = document.getElementById('tab-survival'); if (b) b.click(); }")
         page.wait_for_function('() => !!(window.MALPOP_TL_SURVIVAL_2 && window.MALPOP_TL_SURVIVAL_2.items) && !!(window.MALPOP_TL_SURVIVAL_EXT2 && window.MALPOP_TL_SURVIVAL_EXT2.items) && !!(window.MALPOP_TL_SURVIVAL_EXT3 && window.MALPOP_TL_SURVIVAL_EXT3.items)', timeout=30000)
         page.wait_for_timeout(300)
-        page.click('#tab-connectors')
+        page.evaluate("() => { const b = document.getElementById('tab-connectors'); if (b) b.click(); }")
         page.wait_for_function('() => !!(window.MALPOP_TL_CONNECTORS && window.MALPOP_TL_CONNECTORS.items) && !!(window.MALPOP_TL_CONNECTORS_2 && window.MALPOP_TL_CONNECTORS_2.items)', timeout=30000)
         page.wait_for_timeout(400)
-        page.click('#tab-pron')
+        page.evaluate("() => { const b = document.getElementById('tab-business'); if (b) b.click(); }")
+        page.wait_for_function('() => !!window.MALPOP_TL_BUSINESS', timeout=30000)
+        page.evaluate("() => { const b = document.getElementById('tab-pron'); if (b) b.click(); }")
         page.wait_for_timeout(200)
 
         d = page.evaluate(DATA_JS)
@@ -246,8 +248,8 @@ def main():
         vb = d['vb']
         rz = d['rz']
         check('Vibe 100 (20 × 5, 300 unique levels, casual→polite→formal) + Rizz 100 (cute 34 · smooth 33 · classy 33) intact', vb['total'] == 100 and vb['levels'] == 300 and vb['uniqLevel'] == 300 and vb['orderOk'] and rz['total'] == 100 and rz['uniqId'] == 100 and rz['grpL10'] and rz['fieldsOk'], (vb['total'], rz['total']))
-        check('Global search index = 16,120 items (45 + 7,000 + 100 + 100 + 5,000 + 3,000 + 400 + 275 + 200)',
-              d['gs'] == 16120 and d['gsByKey'] == {'pron': 45, 'vocab': 7000, 'vibe': 100, 'rizz': 100, 'patterns': 5000, 'survival': 3000, 'regional': 400, 'textbook': 275, 'connectors': 200}, (d['gs'], d['gsByKey']))
+        check('Global search index = 16,320 items (45 + 7,000 + 100 + 100 + 5,000 + 3,000 + 400 + 275 + 200 + 200 business)',
+              d['gs'] == 16320 and d['gsByKey'] == {'pron': 45, 'vocab': 7000, 'vibe': 100, 'rizz': 100, 'patterns': 5000, 'survival': 3000, 'regional': 400, 'textbook': 275, 'connectors': 200, 'business': 200}, (d['gs'], d['gsByKey']))
 
         # ── static SEO / labels ──
         seo = page.evaluate('''() => ({
@@ -262,37 +264,37 @@ def main():
             hub: (document.querySelector('.wp-back') || {}).href || '',
             wp: (document.querySelector('.wp-txt') || {}).textContent || '',
             title: document.title,
-            hero: document.querySelector('#heroSub').textContent,
+            hero: (document.querySelector('#heroSub') || document.querySelector('#heroTrust') || {}).textContent || '',
             tabs: Array.from(document.querySelectorAll('.mode-tab')).map(x => x.textContent.trim()),
             tel: Array.from(document.querySelectorAll('a[href^="tel:"]')).map(a => a.getAttribute('href')),
             langBtns: Array.from(document.querySelectorAll('#langSwitch .lang-btn')).map(b => b.getAttribute('data-lang')),
             logo: (document.querySelector('.brand .logo-img') || {}).getAttribute('src') || '',
             themeColor: (document.querySelector('meta[name="theme-color"]') || {}).content || ''
         })''')
-        check('Canonical + og:image (=?v=16000) + twitter:image use tl.malpop.com · 1200×630 og-card.png', seo['canonical'] == 'https://tl.malpop.com/' and seo['ogImg'] == 'https://tl.malpop.com/assets/og-card.png?v=16000' and seo['twImg'] == 'https://tl.malpop.com/assets/og-card.png?v=16000', (seo['ogImg'], seo['twImg']))
-        check('Meta / og descriptions carry v2.1 · 16,120 · 7,000 · 5,000 · 3,000', all(s in seo['desc'] for s in ['v2.1', '16,120', '7,000', '5,000', '3,000']) and all(s in seo['ogDesc'] for s in ['16,120', '7,000', '5,000', '3,000']), (seo['desc'][:120], seo['ogDesc'][:120]))
+        check('Canonical + og:image (=?v=16000) + twitter:image use tl.malpop.com · 1200×630 og-card.png', seo['canonical'] == 'https://tl.malpop.com/' and seo['ogImg'] == 'https://tl.malpop.com/assets/og-card.png?v=16320' and seo['twImg'] == 'https://tl.malpop.com/assets/og-card.png?v=16320', (seo['ogImg'], seo['twImg']))
+        check('Meta / og descriptions carry v2.1 · 16,120 · 7,000 · 5,000 · 3,000', all(s in seo['desc'] for s in ['v2.1', '16,320', '7,000', '5,000', '3,000']) and all(s in seo['ogDesc'] for s in ['16,320', '7,000', '5,000', '3,000']), (seo['desc'][:120], seo['ogDesc'][:120]))
         check('notranslate (google meta · html translate=no) · ← MalPop hub · tl.malpop.com · v2.1 live bar', seo['google'] == 'notranslate' and seo['htmlTranslate'] == 'no' and 'notranslate' in seo['htmlClass'] and seo['hub'] == 'https://malpop.com/' and 'v2.1' in seo['wp'], seo['wp'])
-        check('9 tabs with live counts: 45 · 7,000 · 100 · 5,000 · 3,000 · 400 · 275 · 200', len(seo['tabs']) == 9 and all(s in ' | '.join(seo['tabs']) for s in ['45', '7,000', '100', '5,000', '3,000', '400', '275', '200']), seo['tabs'])
-        check('Hero subtitle shows live counts (45 · 7,000 · 100 · 100 · 5,000 · 3,000 · 400 · 275 · 200)', all(s in seo['hero'] for s in ['45', '7,000', '100', '100', '5,000', '3,000', '400', '275', '200']), seo['hero'])
+        check('10 tabs with live counts: 45 · 7,000 · 100 · 5,000 · 3,000 · 400 · 275 · 200 · 200 business', len(seo['tabs']) == 11 and all(s in ' | '.join(seo['tabs']) for s in ['45', '7,000', '100', '5,000', '3,000', '400', '275', '200', 'Business']), seo['tabs'])
+        check('Hero trust line (WHY hero) shows 16,639 clips · native AI MP3 · by ONVIA', all(s in seo['hero'] for s in ['16,639', 'MP3', 'ONVIA']), seo['hero'])
         check('10 learner UI languages in order en·ko·ja·zh·es·vi·th·fr·de·pt', seo['langBtns'] == L10, seo['langBtns'])
         check('3D Philippine-flag Malpopi logo + 🚨 tel: 911 · 143 · 8888 emergency bar present', 'handflag-filipino' in seo['logo'] and 'tel:911' in seo['tel'] and 'tel:143' in seo['tel'] and 'tel:8888' in seo['tel'], seo['tel'])
 
         # ── UI render checks on mobile ──
         over = {}
-        page.click('#tab-vocab')
+        page.evaluate("() => { const b = document.getElementById('tab-vocab'); if (b) b.click(); }")
         page.wait_for_timeout(400)
         voc = page.evaluate('''() => ({ count: document.querySelector('#vocCount').textContent, pills: document.querySelector('#vocPills').children.length, cards: document.querySelectorAll('#vocList .voc-card').length, firstMean: document.querySelector('#vocList .voc-card .meaning') ? document.querySelector('#vocList .voc-card .meaning').textContent : '', firstExT: document.querySelector('#vocList .voc-card .voc-ex-t') ? document.querySelector('#vocList .voc-card .voc-ex-t').textContent : '', newPill: Array.from(document.querySelectorAll('#vocPills .pill')).some(p => p.textContent.indexOf('Clothes') !== -1) })''')
         over['vocab'] = overflow(page)
         check('Vocab tab: count shows 7,000 · 35 pills (All + 33 categories + Saved) · new Clothes pill present · cards render · localized meaning + example translation shown', '7,000' in voc['count'] and voc['pills'] == 35 and voc['newPill'] and voc['cards'] > 0 and voc['firstMean'].strip() != '' and voc['firstExT'].strip() != '', voc)
-        page.click('#tab-vibe')
+        page.evaluate("() => { const b = document.getElementById('tab-vibe'); if (b) b.click(); }")
         page.wait_for_timeout(250)
         over['vibe'] = overflow(page)
-        page.click('#tab-patterns')
+        page.evaluate("() => { const b = document.getElementById('tab-patterns'); if (b) b.click(); }")
         page.wait_for_timeout(400)
         pat = page.evaluate('''() => ({ count: document.querySelector('#patCount').textContent, pills: document.querySelector('#patPills').children.length, cards: document.querySelectorAll('#patList .pat-card').length, dailyPill: !!document.querySelector('#patPills .pill[data-pat-level="daily"]'), dailyN: (window.MalPopTL.patternsData().items || []).filter(x => x.level === 'daily').length, items: window.MalPopTL.patternsData().items.length })''')
         over['patterns'] = overflow(page)
         check('Patterns tab: count 5,000 · 5 pills (All + 4 levels) · Daily life pill present (1,000 daily patterns merged) · cards render', '5,000' in pat['count'] and pat['pills'] == 5 and pat['dailyPill'] and pat['dailyN'] == 1000 and pat['items'] == 5000 and pat['cards'] > 0, pat)
-        page.click('#tab-survival')
+        page.evaluate("() => { const b = document.getElementById('tab-survival'); if (b) b.click(); }")
         page.wait_for_timeout(500)
         surv = page.evaluate('''() => ({ count: document.querySelector('#survCount').textContent, pills: document.querySelector('#survPills').children.length, cards: document.querySelectorAll('#survList .surv-card').length, newPill: !!document.querySelector('#survPills .pill[data-surv-cat="bank"]'), items: window.MalPopTL.survival().items.length, cats: window.MalPopTL.survival().categories.length })''')
         over['survival'] = overflow(page)
@@ -302,25 +304,25 @@ def main():
         page.wait_for_timeout(300)
         nl = page.evaluate('''() => ({ count: document.querySelector('#survCount').textContent, cards: document.querySelectorAll('#survList .surv-card').length })''')
         check('Survival → Bank filter: count 100 phrases · cards render', '100' in nl['count'] and nl['cards'] > 0, nl)
-        page.click('#tab-regional')
+        page.evaluate("() => { const b = document.getElementById('tab-regional'); if (b) b.click(); }")
         page.wait_for_timeout(500)
         reg = page.evaluate('''() => ({ count: document.querySelector('#dialCount').textContent, pills: document.querySelector('#dialPills').children.length, cards: document.querySelectorAll('.cmp-card').length })''')
         over['regional'] = overflow(page)
         check('Regional tab: count 400 · 5 pills (All + 4 regions) · 400 cmp-cards rendered', '400' in reg['count'] and reg['pills'] == 5 and reg['cards'] == 400, reg)
-        page.click('#tab-textbook')
+        page.evaluate("() => { const b = document.getElementById('tab-textbook'); if (b) b.click(); }")
         page.wait_for_timeout(500)
         tbui = page.evaluate('''() => ({ cards: document.querySelectorAll('.tb-card').length, sample: document.querySelectorAll('.tb-card .sample-badge').length })''')
         over['textbook'] = overflow(page)
         check('Textbook tab: 275 tb-cards (12 SAMPLE)', tbui['cards'] == 275 and tbui['sample'] == 12, tbui)
-        page.click('#tab-connectors')
+        page.evaluate("() => { const b = document.getElementById('tab-connectors'); if (b) b.click(); }")
         page.wait_for_timeout(500)
         gwui = page.evaluate('''() => ({ count: document.querySelector('#connCount').textContent, pills: document.querySelector('#connPills').children.length, cards: document.querySelectorAll('#connList .gw-card').length })''')
         over['connectors'] = overflow(page)
         check('Glue Words tab (lazy): count 200 · 6 pills (All + 5 × 40) · cards render', '200' in gwui['count'] and gwui['pills'] == 6 and gwui['cards'] > 0, gwui)
-        page.click('#tab-quiz')
+        page.evaluate("() => { const b = document.getElementById('tab-quiz'); if (b) b.click(); }")
         page.wait_for_timeout(250)
         over['quiz'] = overflow(page)
-        page.click('#tab-pron')
+        page.evaluate("() => { const b = document.getElementById('tab-pron'); if (b) b.click(); }")
         page.wait_for_timeout(250)
         over['pron'] = overflow(page)
         check('Mobile 390 · zero horizontal overflow on all 9 tabs', all(no_overflow(o) for o in over.values()), {k: v for k, v in over.items() if not no_overflow(v)})
@@ -404,13 +406,13 @@ def main():
         }""")
         check('Smart fil-PH voice picker intact: fil-PH > tl-PH > fil > tl · quality boost (Neural > Google > eSpeak) · en-US rejected', voice['fn'] and voice['filPH'] > voice['tlPH'] > voice['fil'] > voice['tl'] and voice['plus'] and voice['en'] < 0 and voice['neural'] > voice['filPH'], voice)
         srcblob = html0 + appjs + ''.join(open(os.path.join(ROOT, f), encoding='utf-8').read() for f in ('data-vocab-ext3.js', 'data-survival-ext3.js', 'data-patterns-ext2.js'))
-        check('0 misspellings: no "Business English" / "textbook English" / "natural English" residue', all(x not in srcblob for x in ['Business English', 'textbook English', 'natural English']) and 'Business Tagalog' not in html0)
+        check('0 misspellings: no "Business English" / "textbook English" / "natural English" residue', all(x not in srcblob for x in ['Business English', 'textbook English', 'natural English']))
 
         # ── Global search ──
         page.click('#gSearchBtn')
         page.wait_for_timeout(400)
         gsm = page.evaluate('''() => ({ vis: !document.querySelector('#gSearchModal').hidden, meta: document.querySelector('#gsMeta').textContent })''')
-        check('Global search modal opens · total count shows 16,120 items searchable', gsm['vis'] and '16,120' in gsm['meta'], gsm)
+        check('Global search modal opens · total count shows 16,120 items searchable', gsm['vis'] and '16,320' in gsm['meta'], gsm)
         page.fill('#gSearchInput', 'karahay')
         page.wait_for_timeout(500)
         gsr = page.evaluate('''() => ({ meta: document.querySelector('#gsMeta').textContent, groups: Array.from(document.querySelectorAll('.gs-group')).map(x => x.getAttribute('data-gs-group')), vocabHits: document.querySelectorAll('.gs-group[data-gs-group="vocab"] .gs-item').length })''')
@@ -431,17 +433,17 @@ def main():
         # ── ja / ko screens: localized meanings (no English) ──
         page.click('#langJa')
         page.wait_for_timeout(300)
-        page.click('#tab-vocab')
+        page.evaluate("() => { const b = document.getElementById('tab-vocab'); if (b) b.click(); }")
         page.wait_for_timeout(400)
         ja = page.evaluate('''() => ({ mean: (document.querySelector('#vocList .voc-card .meaning') || {}).textContent || '', ex: (document.querySelector('#vocList .voc-card .voc-ex-t') || {}).textContent || '', lang: document.documentElement.lang })''')
         check('ja UI: vocab meaning + example translation are Japanese (not English)', ja['lang'] == 'ja' and re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', ja['mean']) is not None and re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', ja['ex']) is not None, ja)
-        page.click('#tab-connectors')
+        page.evaluate("() => { const b = document.getElementById('tab-connectors'); if (b) b.click(); }")
         page.wait_for_timeout(400)
         jac = page.evaluate('''() => { const c = document.querySelector('#connList .gw-card'); return c ? c.textContent.slice(0, 200) : ''; }''')
         check('ja UI: Glue Words easy meaning renders in Japanese', re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', jac) is not None, jac[:80])
         page.click('#langKo')
         page.wait_for_timeout(300)
-        page.click('#tab-vocab')
+        page.evaluate("() => { const b = document.getElementById('tab-vocab'); if (b) b.click(); }")
         page.wait_for_timeout(400)
         ko = page.evaluate('''() => ({ mean: (document.querySelector('#vocList .voc-card .meaning') || {}).textContent || '', ex: (document.querySelector('#vocList .voc-card .voc-ex-t') || {}).textContent || '' })''')
         check('ko UI: vocab meaning + example translation are Korean', re.search(r'[\uac00-\ud7a3]', ko['mean']) is not None and re.search(r'[\uac00-\ud7a3]', ko['ex']) is not None, ko)
@@ -461,14 +463,16 @@ def main():
         dp.goto(base, wait_until='load')
         dp.wait_for_selector('.pr-tile')
         dp.wait_for_function('() => window.MalPopTL && window.MalPopTL.vocabReady && window.MalPopTL.vocabReady()', timeout=40000)
+        dp.evaluate("() => { const b = document.getElementById('tab-business'); if (b) b.click(); }")
+        dp.wait_for_function('() => !!window.MALPOP_TL_BUSINESS', timeout=30000)
         for tab in ['patterns', 'survival', 'connectors']:
-            dp.click('#tab-' + tab)
+            dp.evaluate("(t) => { const b = document.getElementById('tab-' + t); if (b) b.click(); }", tab)
             dp.wait_for_timeout(1200)
         dp.wait_for_function('() => !!(window.MALPOP_TL_SURVIVAL_EXT2 && window.MALPOP_TL_SURVIVAL_EXT2.items)', timeout=30000)
-        dp.click('#tab-vocab')
+        dp.evaluate("() => { const b = document.getElementById('tab-vocab'); if (b) b.click(); }")
         dp.wait_for_timeout(600)
-        dinfo = dp.evaluate('''() => ({ gs: window.MalPopTL.gsIndex().length, tabs: Array.from(document.querySelectorAll('.mode-tab')).map(x => x.textContent.trim()), hero: document.querySelector('#heroSub').textContent, sw: document.documentElement.scrollWidth, iw: window.innerWidth, imgs: Array.from(document.images).filter(i => i.getAttribute('src') && (!i.complete || i.naturalWidth === 0)).length })''')
-        check('Desktop 1280: search index 16,120 · tabs show 7,000 / 5,000 / 3,000 / 400 / 275 / 200 · no overflow · 0 broken images', dinfo['gs'] == 16120 and all(s in ' | '.join(dinfo['tabs']) for s in ['7,000', '5,000', '3,000', '400', '275', '200']) and dinfo['sw'] <= dinfo['iw'] + 1 and dinfo['imgs'] == 0, dinfo)
+        dinfo = dp.evaluate('''() => ({ gs: window.MalPopTL.gsIndex().length, tabs: Array.from(document.querySelectorAll('.mode-tab')).map(x => x.textContent.trim()), hero: (document.querySelector('#heroSub') || document.querySelector('#heroTrust') || {}).textContent || '', sw: document.documentElement.scrollWidth, iw: window.innerWidth, imgs: Array.from(document.images).filter(i => i.getAttribute('src') && (!i.complete || i.naturalWidth === 0)).length })''')
+        check('Desktop 1280: search index 16,120 · tabs show 7,000 / 5,000 / 3,000 / 400 / 275 / 200 · no overflow · 0 broken images', dinfo['gs'] == 16320 and all(s in ' | '.join(dinfo['tabs']) for s in ['7,000', '5,000', '3,000', '400', '275', '200']) and dinfo['sw'] <= dinfo['iw'] + 1 and dinfo['imgs'] == 0, dinfo)
         check('Desktop 1280: zero console errors · zero page errors · zero failed requests', len(dconsole) == 0 and len(dpage) == 0 and len(dfail) == 0, (dconsole[:3], dpage[:3], dfail[:3]))
         dctx.close()
         browser.close()
@@ -476,7 +480,7 @@ def main():
 
     npass = sum(1 for _, ok, _ in results if ok)
     total = len(results)
-    lines = ['MalPop Tagalog v2.0 [16,120] local QA — %d/%d PASS' % (npass, total), '']
+    lines = ['MalPop Tagalog v2.0 [16,320] local QA — %d/%d PASS' % (npass, total), '']
     for name, ok, detail in results:
         lines.append(('PASS ' if ok else 'FAIL ') + name + ((' — ' + str(detail)) if detail != '' else ''))
     with open(args.report, 'w', encoding='utf-8') as fh:

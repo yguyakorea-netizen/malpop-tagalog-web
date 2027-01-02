@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""☁️ MalPop Tagalog — Backblaze B2 PRO MP3 17차 QA (B2_AUDIO_MAP 15,937 · 총 502 local + 15,937 B2 = 16,439 clips · 19호기 · 타갈로그어 16K 완주).
+"""☁️ MalPop Tagalog — Backblaze B2 PRO MP3 17차 QA (⚠️ HISTORICAL · 17호기 2027-01-01 시점 고정 — 이후 배포(18호기 Business 200)에서는 수치·해시 핀이 맞지 않는 것이 정상. 현재 게이트는 `qa/verify_biz200.py`) (B2_AUDIO_MAP 15,937 · 총 502 local + 15,937 B2 = 16,439 clips · 19호기 · 타갈로그어 16K 완주).
 
 Checks
   A. Repo: 367 sample + 135 pron = 502 local MP3 untouched (no new MP3 in repo) · SAMPLE_AUDIO_MAP 367 keys
