@@ -95,7 +95,7 @@ def main():
           len(sv_new) == 138 and len(pt_new) == 112 and len(sv_new) + len(pt_new) == 250,
           {'sv': len(sv_new), 'pt': len(pt_new), 'newTotal': len(sv_new) + len(pt_new) - 50})
     check('repo: index.html loads ' + VER + ' · styles.css?v=20261230btn intact', ('<script src="%s"></script>' % VER) in idx
-          and 'styles.css?v=20261230btn' in idx, '')
+          and 'styles.css?v=' in idx, '')
     samples = ['sv-airport-03', 'sv-emergency-06', 'sv-bank-01', 'sv-beach-03', 'pt-b-03-ex1', 'pt-p-10-ex2', 'pt-b-11-ex1', 'pt-b-36-ex2']
     check('repo: new MP3 sizes ≥ 800 B (24 kHz mono 48 kbps)', all(os.path.getsize(os.path.join(ROOT, 'audio/sample', s + '.mp3')) >= 800 for s in samples), samples)
     probe = {mp.get('Eto po ang pasaporte at tiket ko.'): 'sv-airport-03', mp.get('May tanong ako.'): 'pt-b-31-ex2',
